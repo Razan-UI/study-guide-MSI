@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Enhancing Decision Making – Study Guide</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; }
+    header { background: #1a237e; padding: 24px 40px; }
+    header h1 { font-size: 1.8rem; color: #fff; display: flex; align-items: center; gap: 10px; }
+    header p { color: #90caf9; font-size: 0.9rem; margin-top: 4px; }
+    nav { background: #1565c0; display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 40px; }
+    nav button { background: transparent; border: none; color: #bbdefb; padding: 8px 14px; cursor: pointer; border-radius: 6px; font-size: 0.85rem; transition: background 0.2s; }
+    nav button:hover, nav button.active { background: #0d47a1; color: #fff; }
+    .section { display: none; padding: 32px 40px; max-width: 960px; margin: 0 auto; }
+    .section.active { display: block; }
+    h2 { color: #64b5f6; font-size: 1.4rem; margin-bottom: 16px; border-bottom: 2px solid #1565c0; padding-bottom: 8px; }
+    h3 { color: #90caf9; font-size: 1.1rem; margin: 20px 0 8px; }
+    p, li { line-height: 1.7; color: #cbd5e1; font-size: 0.95rem; }
+    ul, ol { padding-left: 20px; margin-bottom: 12px; }
+    .card { background: #1e293b; border-left: 4px solid #1565c0; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+    .card.green { border-left-color: #2e7d32; }
+    .card.orange { border-left-color: #e65100; }
+    .card.purple { border-left-color: #6a1b9a; }
+    .card.teal { border-left-color: #00695c; }
+    .tag { display: inline-block; background: #0d47a1; color: #90caf9; font-size: 0.75rem; padding: 2px 8px; border-radius: 12px; margin-bottom: 6px; }
+    strong { color: #e2e8f0; }
+    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+    .pillar { background: #1e293b; border-radius: 8px; padding: 14px; text-align: center; border-top: 3px solid #1565c0; }
+    .pillar h4 { color: #64b5f6; margin-bottom: 6px; font-size: 0.95rem; }
+    .pillar p { font-size: 0.82rem; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th { background: #1565c0; color: #fff; padding: 10px; text-align: left; font-size: 0.9rem; }
+    td { padding: 10px; font-size: 0.88rem; border-bottom: 1px solid #334155; }
+    tr:nth-child(even) { background: #1e293b; }
+    tr:nth-child(odd) { background: #0f172a; }
+    .quiz-question { background: #1e293b; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    .quiz-question p { color: #e2e8f0; font-weight: 600; margin-bottom: 12px; }
+    .quiz-option { display: block; padding: 10px 14px; margin: 6px 0; border-radius: 6px; cursor: pointer; background: #0f172a; border: 1px solid #334155; transition: all 0.2s; }
+    .quiz-option:hover { border-color: #1565c0; background: #1a2744; }
+    .quiz-option.selected { border-color: #42a5f5; background: #1a2744; }
+    .quiz-option.correct { border-color: #2e7d32; background: #1b3a1b; color: #81c784; }
+    .quiz-option.wrong { border-color: #c62828; background: #3a1b1b; color: #ef9a9a; }
+    .quiz-feedback { margin-top: 8px; font-size: 0.85rem; padding: 8px 12px; border-radius: 6px; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct { background: #1b3a1b; color: #81c784; }
+    .quiz-feedback.wrong { background: #3a1b1b; color: #ef9a9a; }
+    #quiz-score { background: #1e293b; padding: 20px; border-radius: 8px; text-align: center; margin-top: 20px; display: none; }
+    #quiz-score h3 { color: #64b5f6; font-size: 1.3rem; }
+    .btn { background: #1565c0; color: #fff; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; margin-top: 16px; }
+    .btn:hover { background: #0d47a1; }
+    .btn:disabled { background: #334155; cursor: not-allowed; }
+    .essay-box { background: #1e293b; border-radius: 8px; padding: 20px; margin-bottom: 24px; }
+    .essay-box h3 { color: #64b5f6; margin-bottom: 10px; }
+    .essay-box p { font-size: 0.9rem; }
+    .essay-case { background: #0f172a; border-left: 3px solid #e65100; padding: 16px; border-radius: 6px; margin: 12px 0; }
+    .essay-case p { font-size: 0.88rem; color: #cbd5e1; }
+    .essay-textarea { width: 100%; min-height: 140px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #e2e8f0; padding: 12px; font-size: 0.9rem; font-family: 'Segoe UI', sans-serif; resize: vertical; margin-top: 12px; }
+    .essay-textarea::placeholder { color: #64748b; }
+    .essay-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+    .essay-meta span { font-size: 0.8rem; color: #64748b; }
+    .essay-meta button { background: #334155; color: #cbd5e1; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+    .essay-meta button:hover { background: #475569; }
+    .model-answer { background: #1a2744; border: 1px solid #1565c0; border-radius: 6px; padding: 16px; margin-top: 12px; display: none; }
+    .model-answer h4 { color: #64b5f6; margin-bottom: 8px; }
+    .model-answer p, .model-answer li { font-size: 0.85rem; }
+    .toggle-answer { background: #e65100; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; margin-top: 12px; }
+    .toggle-answer:hover { background: #bf360c; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>📊 Enhancing Decision Making</h1>
+  <p>Chapter 12 · Manajemen Sistem Informasi CSIM603182 · Universitas Indonesia</p>
+</header>
+<nav>
+  <button class="active" onclick="showSection('decisions')">1. Types of Decisions</button>
+  <button onclick="showSection('process')">2. Decision-Making Process</button>
+  <button onclick="showSection('managers')">3. Managers & IS Support</button>
+  <button onclick="showSection('bi')">4. Business Intelligence</button>
+  <button onclick="showSection('analytics')">5. Analytics Capabilities</button>
+  <button onclick="showSection('platforms')">6. Decision Support Platforms</button>
+  <button onclick="showSection('quiz')">🎯 Quiz</button>
+  <button onclick="showSection('essay')">✍️ Soal Essay</button>
+</nav>
+<!-- SECTION 1: Types of Decisions -->
+<div id="decisions" class="section active">
+  <h2>1. Types of Decisions & Business Value</h2>
+
+  <div class="card">
+    <span class="tag">Key Concept</span>
+    <h3>Business Value of Improved Decision Making</h3>
+    <p>Improving decision making at all levels of the organization generates significant business value. Even small improvements in decision making can translate into millions of dollars in annual value for a firm. For example, improving inventory decisions made 365 times per year at $5,000 per improved decision yields $1,825,000 in annual value.</p>
+  </div>
+
+  <h3>Three Types of Decisions</h3>
+  <div class="card green">
+    <span class="tag">Structured</span>
+    <h3>Structured Decisions</h3>
+    <p><strong>Structured decisions</strong> are repetitive and routine, and involve a definite procedure for handling them so that they do not have to be treated each time as if they were new. Examples include determining overtime eligibility, restocking inventory, and offering credit to customers.</p>
+  </div>
+
+  <div class="card orange">
+    <span class="tag">Semi-structured</span>
+    <h3>Semi-Structured Decisions</h3>
+    <p><strong>Semi-structured decisions</strong> are those in which only part of the problem has a clear-cut answer provided by an accepted procedure. Examples include designing a marketing plan, developing a departmental budget, and designing a new corporate website.</p>
+  </div>
+
+  <div class="card purple">
+    <span class="tag">Unstructured</span>
+    <h3>Unstructured Decisions</h3>
+    <p><strong>Unstructured decisions</strong> are those in which the decision maker must provide judgment, evaluation, and insight to solve the problem. These are novel, important, and non-routine with no well-understood procedure. Examples include deciding entrance or exit from markets, approving capital budgets, and deciding long-term goals.</p>
+  </div>
+
+  <h3>Decisions by Management Level</h3>
+  <table>
+    <tr><th>Management Level</th><th>Decision Type</th><th>Examples</th></tr>
+    <tr><td><strong>Senior Management</strong></td><td>Unstructured</td><td>Decide entrance/exit from markets, approve capital budget, decide long-term goals</td></tr>
+    <tr><td><strong>Middle Management</strong></td><td>Semi-structured</td><td>Design a marketing plan, develop departmental budget, design new corporate website</td></tr>
+    <tr><td><strong>Operational Management</strong></td><td>Structured</td><td>Determine overtime eligibility, restock inventory, offer credit to customers</td></tr>
+  </table>
+</div>
+<!-- SECTION 2: Decision-Making Process -->
+<div id="process" class="section">
+  <h2>2. The Decision-Making Process</h2>
+
+  <div class="card">
+    <span class="tag">Framework</span>
+    <h3>Four Stages of Decision Making (Simon's Model)</h3>
+    <p>The decision-making process is broken down into four stages. Each stage may require returning to a previous stage if the solution is not satisfactory.</p>
+  </div>
+
+  <div class="pillars">
+    <div class="pillar"><h4>1️⃣ Intelligence</h4><p>Discovering, identifying, and understanding the problems — why it exists, where, and what effects it has</p></div>
+    <div class="pillar"><h4>2️⃣ Design</h4><p>Identifying and exploring various solutions to the problem</p></div>
+    <div class="pillar"><h4>3️⃣ Choice</h4><p>Choosing among solution alternatives</p></div>
+    <div class="pillar"><h4>4️⃣ Implementation</h4><p>Making the chosen alternative work and monitoring how well it is working</p></div>
+  </div>
+
+  <div class="card green">
+    <h3>Stage 1: Intelligence</h3>
+    <p>This stage consists of <strong>discovering, identifying, and understanding the problems</strong> occurring in the organization — why a problem exists, where, and what effects it is having on the firm. The key question is: "What is the problem?"</p>
+  </div>
+
+  <div class="card orange">
+    <h3>Stage 2: Design</h3>
+    <p>This stage involves <strong>identifying and exploring various solutions</strong> to the problem. The key question is: "What are the possible solutions?"</p>
+  </div>
+
+  <div class="card purple">
+    <h3>Stage 3: Choice</h3>
+    <p>This stage consists of <strong>choosing among solution alternatives</strong>. The key question is: "What is the best solution?"</p>
+  </div>
+
+  <div class="card teal">
+    <h3>Stage 4: Implementation</h3>
+    <p>This stage involves <strong>making the chosen alternative work</strong> and continuing to monitor how well the solution is working. The key question is: "Is the solution working? Can we make it work better?"</p>
+  </div>
+
+  <h3>Real-World Decision Making Challenges</h3>
+  <div class="card">
+    <h3>1. Information Quality</h3>
+    <p>High-quality decisions require high-quality information. Information quality is measured across seven dimensions:</p>
+    <table>
+      <tr><th>Dimension</th><th>Question</th></tr>
+      <tr><td>Accuracy</td><td>Do the data represent reality?</td></tr>
+      <tr><td>Integrity</td><td>Are the structure and relationships among entities consistent?</td></tr>
+      <tr><td>Consistency</td><td>Are data elements consistently defined?</td></tr>
+      <tr><td>Completeness</td><td>Are all the necessary data present?</td></tr>
+      <tr><td>Validity</td><td>Do data values fall within defined ranges?</td></tr>
+      <tr><td>Timeliness</td><td>Are data available when needed?</td></tr>
+      <tr><td>Accessibility</td><td>Are the data accessible, comprehensible, and usable?</td></tr>
+    </table>
+  </div>
+
+  <div class="card orange">
+    <h3>2. Management Filters</h3>
+    <p>Managers (like all human beings) absorb information through a series of filters to make sense of the world around them. These cognitive biases can distort decision making.</p>
+  </div>
+
+  <div class="card purple">
+    <h3>3. Organizational Inertia and Politics</h3>
+    <ul>
+      <li>When environments change and businesses need to adopt new business models, <strong>strong forces within organizations resist making decisions calling for major change</strong></li>
+      <li>Decisions taken by a firm often represent a <strong>balancing of the firm's various interest groups</strong> rather than the best solution to the problem</li>
+    </ul>
+  </div>
+</div>
+<!-- SECTION 3: Managers & IS Support -->
+<div id="managers" class="section">
+  <h2>3. Managers, Managerial Roles & IS Support</h2>
+
+  <div class="card">
+    <span class="tag">Classical Model</span>
+    <h3>Classical Model of Management</h3>
+    <p>The classical model identifies <strong>five functions of managers: planning, organizing, coordinating, deciding, and controlling</strong>. However, this model describes formal managerial functions but does not address exactly what managers do when they plan, decide things, and control the work of others.</p>
+  </div>
+
+  <div class="card green">
+    <span class="tag">Behavioral Model</span>
+    <h3>Behavioral Models</h3>
+    <p>Actual behavior of managers appears to be <strong>less systematic, more informal, less reflective, more reactive, and less well organized</strong> than the classical model suggests. Managers operate in a fast-paced, fragmented environment.</p>
+  </div>
+
+  <h3>Managerial Roles (Mintzberg)</h3>
+  <div class="card orange">
+    <h3>Interpersonal Roles</h3>
+    <p>Managers act as <strong>figureheads</strong> for the organization when they represent their companies to the outside world and perform symbolic duties, such as giving out employee awards. They also serve as <strong>leaders</strong> and <strong>liaisons</strong>.</p>
+    <p style="margin-top:8px;"><em>Supporting IS:</em> Telepresence systems, social networks, smartphones</p>
+  </div>
+
+  <div class="card purple">
+    <h3>Informational Roles</h3>
+    <p>Managers act as the <strong>nerve centers</strong> of their organizations, receiving the most concrete, up-to-date information and redistributing it to those who need to be aware of it. They serve as <strong>disseminators</strong> and <strong>spokespersons</strong>.</p>
+    <p style="margin-top:8px;"><em>Supporting IS:</em> Management information systems, executive support systems, texting, email, webinars</p>
+  </div>
+
+  <div class="card teal">
+    <h3>Decisional Roles</h3>
+    <p>Managers act as <strong>entrepreneurs</strong> by initiating new kinds of activities, handle <strong>disturbances</strong> arising in the organization, allocate <strong>resources</strong> to staff members who need them, and <strong>negotiate</strong> conflicts and mediate between conflicting groups.</p>
+    <p style="margin-top:8px;"><em>Supporting IS:</em> Business intelligence, decision-support systems (for resource allocator role). Note: No IS currently exists for entrepreneur, disturbance handler, or negotiator roles.</p>
+  </div>
+
+  <h3>High-Velocity Automated Decision Making</h3>
+  <div class="card">
+    <p>Today, many decisions made by organizations are <strong>not made by managers — or any humans</strong>.</p>
+    <ul>
+      <li>Google decides which URLs to display in about <strong>500 milliseconds</strong></li>
+      <li>High-frequency traders execute trades in under <strong>30 milliseconds</strong></li>
+      <li>In high-velocity decision environments, the intelligence, design, choice, and implementation parts are <strong>captured by the software's algorithms</strong></li>
+      <li>Organizations in these areas are making decisions <strong>faster than what managers can monitor or control</strong></li>
+    </ul>
+  </div>
+</div>
+<!-- SECTION 4: Business Intelligence -->
+<div id="bi" class="section">
+  <h2>4. Business Intelligence & Business Analytics</h2>
+
+  <div class="card">
+    <span class="tag">Definition</span>
+    <h3>Business Intelligence (BI)</h3>
+    <p><strong>Business intelligence (BI)</strong> is a term used by hardware and software vendors and information technology consultants to describe the infrastructure for warehousing, integrating, reporting, and analyzing data that come from the business environment, including big data. Leading providers include Oracle, SAP, IBM, Microsoft, and SAS.</p>
+  </div>
+
+  <div class="card green">
+    <span class="tag">Definition</span>
+    <h3>Business Analytics (BA)</h3>
+    <p><strong>Business analytics (BA)</strong> is a vendor-defined term that focuses more on tools and techniques for analyzing and understanding data. While BI focuses on infrastructure, BA focuses on the analytical methods applied to the data.</p>
+  </div>
+
+  <h3>The Business Intelligence Environment</h3>
+  <div class="card orange">
+    <p>The BI environment consists of six key components working together:</p>
+    <ol>
+      <li><strong>Data from the business environment:</strong> Structured and unstructured data from many different sources, including big data (call centers, web data, mobile devices, social media, stores, suppliers, governmental data)</li>
+      <li><strong>Business intelligence infrastructure:</strong> Powerful database system that captures all the relevant data to operate the business (databases, data warehouses, data marts, analytic platforms)</li>
+      <li><strong>Business analytics toolset:</strong> Software tools used to analyze data and produce reports, respond to questions posed by managers, and track business progress using key indicators of performance (models, data mining, OLAP, reporting and query tools, big data analytics)</li>
+      <li><strong>Managerial users and methods:</strong> Business performance management and balanced scorecard approaches focusing on KPIs; industry strategic analyses focusing on competitors</li>
+      <li><strong>Delivery platform:</strong> MIS, DSS, ESS</li>
+      <li><strong>User interface:</strong> Data visualization tools such as rich graphs, charts, dashboards, and maps</li>
+    </ol>
+  </div>
+
+  <h3>Analytic Functionalities of BI Systems</h3>
+  <table>
+    <tr><th>Functionality</th><th>Description</th></tr>
+    <tr><td><strong>Production reports</strong></td><td>Predefined reports based on industry-specific requirements</td></tr>
+    <tr><td><strong>Parameterized reports</strong></td><td>Users enter parameters (as in a pivot table) to filter data and isolate impacts</td></tr>
+    <tr><td><strong>Dashboards/Scorecards</strong></td><td>Visual tools for presenting performance data defined by users</td></tr>
+    <tr><td><strong>Ad hoc query/search/report</strong></td><td>Allow users to create their own reports based on queries and searches</td></tr>
+    <tr><td><strong>Drill down</strong></td><td>The ability to move from a high-level summary to a more detailed view</td></tr>
+    <tr><td><strong>Forecasts, scenarios, models</strong></td><td>Ability to perform linear forecasting, what-if scenario analysis, and statistical analysis</td></tr>
+  </table>
+
+  <h3>BI Users: Power Users vs. Casual Users</h3>
+  <div class="card teal">
+    <p><strong>Power Users (Producers — 20% of employees):</strong> IT developers, super users, business analysts, analytical modelers. They create reports, analyses, models, and forecasts.</p>
+    <p style="margin-top:8px;"><strong>Casual Users (Consumers — 80% of employees):</strong> Customers/suppliers, operational employees, senior managers, managers/staff, business analysts. They consume BI output.</p>
+  </div>
+</div>
+<!-- SECTION 5: Analytics Capabilities -->
+<div id="analytics" class="section">
+  <h2>5. Analytics Capabilities</h2>
+
+  <div class="card">
+    <span class="tag">Predictive</span>
+    <h3>Predictive Analytics</h3>
+    <p><strong>Predictive analytics</strong> use statistical analysis, data mining techniques, historical data, and assumptions about future conditions to predict future trends and behavior patterns. They help organizations anticipate what will happen next based on patterns in existing data.</p>
+  </div>
+
+  <div class="card green">
+    <span class="tag">Big Data</span>
+    <h3>Big Data Analytics</h3>
+    <p>Predictive analytics are starting to use <strong>big data</strong> from both private and public sectors, including data from social media, customer transactions, and output from sensors and machines. The volume, velocity, and variety of big data require specialized tools and platforms.</p>
+  </div>
+
+  <div class="card orange">
+    <span class="tag">Operational</span>
+    <h3>Operational Intelligence and Analytics</h3>
+    <ul>
+      <li>The <strong>Internet of Things (IoT)</strong> is creating huge streams of data from web activities, smartphones, sensors, gauges, and monitoring devices</li>
+      <li>This data can be used for <strong>operational intelligence</strong> about activities inside and outside the organization</li>
+      <li>Software for operational intelligence enables organizations to <strong>analyze streams of big data as they are generated in real time</strong></li>
+    </ul>
+  </div>
+
+  <div class="card purple">
+    <span class="tag">Location</span>
+    <h3>Location Analytics and Geographic Information Systems</h3>
+    <ul>
+      <li><strong>Location analytics:</strong> The ability to gain business insight from the location (geographic) component of data, including location data from mobile phones, output from sensors or scanning devices, and data from maps</li>
+      <li><strong>Geographic Information Systems (GIS):</strong> Provide tools to help decision makers visualize problems that benefit from mapping</li>
+    </ul>
+  </div>
+
+  <h3>Examples of BI Production Reports by Business Area</h3>
+  <table>
+    <tr><th>Business Area</th><th>Production Reports</th></tr>
+    <tr><td>Sales</td><td>Forecast sales, sales team performance, cross-selling, sales cycle times</td></tr>
+    <tr><td>Service/Call Center</td><td>Customer satisfaction, service cost, resolution rates, churn rates</td></tr>
+    <tr><td>Marketing</td><td>Campaign effectiveness, loyalty and attrition, market basket analysis</td></tr>
+    <tr><td>Supply Chain</td><td>Backlog, fulfillment status, order cycle time, bill of materials analysis</td></tr>
+    <tr><td>Financials</td><td>General ledger, accounts receivable/payable, cash flow, profitability</td></tr>
+    <tr><td>Human Resources</td><td>Employee productivity, compensation, workforce demographics, retention</td></tr>
+  </table>
+</div>
+<!-- SECTION 6: Decision Support Platforms -->
+<div id="platforms" class="section">
+  <h2>6. Decision Support Platforms (MIS, DSS, ESS)</h2>
+
+  <h3>Support for Structured Decisions: MIS</h3>
+  <div class="card">
+    <span class="tag">MIS</span>
+    <h3>Management Information Systems (MIS)</h3>
+    <p><strong>MIS</strong> are typically used by middle managers to support <strong>structured decision making</strong>. They monitor the performance of key aspects of the business such as downtime of machines on a factory floor, daily or hourly sales at franchise food stores, and daily traffic at a company's website.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">Examples of MIS Applications:</h4>
+    <table>
+      <tr><th>Company</th><th>Application</th></tr>
+      <tr><td>California Pizza Kitchen</td><td>Inventory Express — remembers ordering patterns, compares ingredient usage to predefined portions, notifies managers of out-of-line restaurants</td></tr>
+      <tr><td>Black & Veatch</td><td>Intranet MIS tracks construction costs for various projects across the US</td></tr>
+      <tr><td>Taco Bell</td><td>TACO system provides information on food, labor, and period-to-date costs for each restaurant</td></tr>
+    </table>
+  </div>
+
+  <h3>Support for Semi-Structured Decisions: DSS</h3>
+  <div class="card green">
+    <span class="tag">DSS</span>
+    <h3>Decision Support Systems (DSS)</h3>
+    <p><strong>DSS</strong> are the BI delivery platform for "super users" and keen business analysts who create their own reports, use sophisticated analytics and models, find patterns in data, model alternative business scenarios, and test specific hypotheses.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">Key Elements of DSS:</h4>
+    <ul>
+      <li><strong>Model base:</strong> Collection of decision models (statistical, optimization, simulation)</li>
+      <li><strong>Database:</strong> Facts and information for analysis</li>
+      <li><strong>User interface:</strong> Systems and procedures for user interaction</li>
+    </ul>
+    <h4 style="color:#90caf9; margin-top:12px;">DSS focuses on:</h4>
+    <ul>
+      <li>Decision-making effectiveness</li>
+      <li>Accommodating various managerial styles and decision types</li>
+      <li>Problem-specific support</li>
+    </ul>
+  </div>
+
+  <div class="card orange">
+    <span class="tag">Sensitivity Analysis</span>
+    <h3>Sensitivity Analysis</h3>
+    <p><strong>Sensitivity analysis models</strong> ask what-if questions repeatedly to predict a range of outcomes when one or more variables are changed multiple times. For example: "What happens to the break-even point if the sales price increases or the cost per unit decreases?"</p>
+  </div>
+
+  <h3>Support for Unstructured Decisions: ESS</h3>
+  <div class="card purple">
+    <span class="tag">ESS</span>
+    <h3>Executive Support Systems (ESS)</h3>
+    <p><strong>ESS</strong> automate a flow of information to executives and other managers for each of the KPIs. They are designed for senior management's unstructured decision making.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">Key Features:</h4>
+    <ul>
+      <li>Corporate data supplied by existing enterprise applications (ERP, SCM, CRM)</li>
+      <li>Access to news services, financial market databases, economic information, and external data</li>
+      <li>Significant <strong>drill-down capabilities</strong> if managers need more detailed views of data</li>
+    </ul>
+  </div>
+
+  <h3>Decision Support for Senior Management</h3>
+  <div class="card teal">
+    <h3>Balanced Scorecard</h3>
+    <p>A framework for operationalizing a firm's strategic plan by focusing on measurable outcomes on <strong>four dimensions</strong> of firm performance:</p>
+    <div class="pillars" style="margin-top:12px;">
+      <div class="pillar"><h4>Financial</h4><p>Cash flow, ROI, return on equity</p></div>
+      <div class="pillar"><h4>Business Process</h4><p>Process execution time, resource efficiency, equipment downtime</p></div>
+      <div class="pillar"><h4>Customer</h4><p>Delivery performance, satisfaction, loyalty, retention</p></div>
+      <div class="pillar"><h4>Learning & Growth</h4><p>Investment rate, employee turnover, internal promotions</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Business Performance Management (BPM)</h3>
+    <p><strong>BPM</strong> systematically translates a firm's strategies (e.g., differentiation, low-cost producer, market share growth, and scope of operation) into operational targets. Performance is measured using <strong>Key Performance Indicators (KPIs)</strong>.</p>
+  </div>
+</div>
+<!-- SECTION 7: Quiz -->
+<div id="quiz" class="section">
+  <h2>🎯 Interactive Quiz — 20 Questions</h2>
+  <p style="margin-bottom:20px;">Test your understanding of Enhancing Decision Making. Select the best answer for each question.</p>
+  
+  <div id="quiz-container"></div>
+  <button class="btn" id="submit-quiz" onclick="submitQuiz()">Submit Quiz</button>
+  <button class="btn" id="reset-quiz" onclick="resetQuiz()" style="display:none; margin-left:10px; background:#6a1b9a;">Reset Quiz</button>
+  <div id="quiz-score"><h3></h3><p></p></div>
+</div>
+<!-- SECTION 8: Essay -->
+<div id="essay" class="section">
+  <h2>✍️ Soal Essay — Case Study Based</h2>
+  <p style="margin-bottom:20px;">Jawab pertanyaan-pertanyaan berikut berdasarkan studi kasus yang diberikan. Tulis jawaban di area yang tersedia.</p>
+
+  <!-- Essay 1 -->
+  <div class="essay-box">
+    <h3>Studi Kasus 1 · Implementasi Business Intelligence di Retail Fashion</h3>
+    <p style="font-size:0.8rem; color:#64748b;">Bobot: 25 poin · Estimasi: 10–12 menit</p>
+    <div class="essay-case">
+      <p><strong>Kasus:</strong></p>
+      <p>ModaStyle adalah jaringan retail fashion dengan 120 toko di seluruh Indonesia. Perusahaan menghadapi masalah: (1) keputusan restocking inventory masih dilakukan secara manual oleh masing-masing store manager berdasarkan intuisi, menyebabkan overstock di beberapa toko dan stockout di toko lain; (2) tim marketing tidak memiliki data yang cukup untuk mengevaluasi efektivitas kampanye promosi mereka; (3) CEO kesulitan mendapatkan gambaran menyeluruh tentang performa perusahaan karena data tersebar di berbagai sistem yang tidak terintegrasi. Perusahaan memutuskan untuk mengimplementasikan solusi Business Intelligence.</p>
+    </div>
+    <p style="margin-top:12px;"><strong>Pertanyaan:</strong> (1) Identifikasi jenis keputusan (structured, semi-structured, unstructured) untuk masing-masing masalah dan jelaskan alasannya, (2) rancang arsitektur Business Intelligence Environment yang sesuai untuk ModaStyle berdasarkan enam komponen BI, dan (3) rekomendasikan platform delivery yang tepat (MIS, DSS, atau ESS) untuk masing-masing level manajemen beserta analytic functionalities yang dibutuhkan.</p>
+    <textarea class="essay-textarea" placeholder="Tulis jawabanmu di sini... (otomatis tersimpan di browser)" oninput="saveEssay(this, 'essay1'); countWords(this, 'wc1')"></textarea>
+    <div class="essay-meta">
+      <button onclick="clearEssay(this.parentElement.previousElementSibling, 'essay1', 'wc1')">Bersihkan</button>
+      <span id="wc1">0 kata</span>
+    </div>
+    <button class="toggle-answer" onclick="toggleAnswer('ma1')">▶ Lihat Pembahasan / Kunci Jawaban Model</button>
+    <div class="model-answer" id="ma1">
+      <h4>Kunci Jawaban Model</h4>
+      <p><strong>(1) Jenis keputusan:</strong></p>
+      <ul>
+        <li><em>Masalah 1 (Restocking inventory):</em> Structured decision — keputusan ini repetitif (dilakukan setiap hari/minggu), memiliki prosedur yang jelas (reorder point, safety stock), dan bisa diotomasi dengan aturan tertentu. Cocok untuk operational management.</li>
+        <li><em>Masalah 2 (Evaluasi kampanye marketing):</em> Semi-structured decision — sebagian bisa diukur dengan data (ROI, conversion rate), namun sebagian memerlukan judgment manajerial (kreativitas kampanye, brand perception). Cocok untuk middle management.</li>
+        <li><em>Masalah 3 (Gambaran performa perusahaan):</em> Unstructured decision — CEO perlu judgment, insight, dan evaluasi untuk menentukan arah strategis berdasarkan data performa. Cocok untuk senior management.</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>(2) Arsitektur BI Environment:</strong></p>
+      <ul>
+        <li><em>Data from business environment:</em> Data POS dari 120 toko, data e-commerce, social media mentions, data supplier, data cuaca (mempengaruhi fashion)</li>
+        <li><em>BI Infrastructure:</em> Data warehouse terpusat yang mengintegrasikan semua sumber data, data marts per departemen (sales, marketing, finance)</li>
+        <li><em>Analytics toolset:</em> Data mining untuk pattern recognition, OLAP untuk multidimensional analysis, reporting tools</li>
+        <li><em>Managerial users & methods:</em> Balanced scorecard dengan KPI per dimensi, performance management</li>
+        <li><em>Delivery platform:</em> MIS untuk store managers, DSS untuk marketing team, ESS untuk CEO</li>
+        <li><em>User interface:</em> Dashboards real-time, mobile reports, interactive visualizations</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>(3) Platform delivery:</strong></p>
+      <ul>
+        <li><em>Store managers (Operational):</em> MIS dengan production reports — automated restock alerts, inventory level monitoring, daily sales reports</li>
+        <li><em>Marketing team (Middle):</em> DSS dengan parameterized reports, ad hoc queries, what-if analysis — "Jika budget kampanye naik 20%, berapa projected ROI?"</li>
+        <li><em>CEO (Senior):</em> ESS dengan dashboards/scorecards, drill-down capability, balanced scorecard view across all four dimensions</li>
+      </ul>
+    </div>
+  </div>
+  <!-- Essay 2 -->
+  <div class="essay-box">
+    <h3>Studi Kasus 2 · Decision-Making Process dalam Ekspansi Bisnis</h3>
+    <p style="font-size:0.8rem; color:#64748b;">Bobot: 25 poin · Estimasi: 10–12 menit</p>
+    <div class="essay-case">
+      <p><strong>Kasus:</strong></p>
+      <p>GrabFood Indonesia sedang mempertimbangkan ekspansi layanan ke 15 kota tier-2 baru dalam 6 bulan ke depan. Data menunjukkan bahwa dari 10 kota tier-2 yang sudah dilayani, 4 kota mengalami kerugian operasional karena volume order yang rendah. Tim manajemen terpecah: VP Operations ingin ekspansi agresif untuk merebut market share sebelum kompetitor, sementara CFO menginginkan pendekatan konservatif berdasarkan data profitabilitas. CEO harus membuat keputusan final, namun data yang tersedia memiliki masalah: data populasi sudah 3 tahun lalu, data kompetitor tidak lengkap, dan proyeksi demand dibuat berdasarkan asumsi yang belum tervalidasi.</p>
+    </div>
+    <p style="margin-top:12px;"><strong>Pertanyaan:</strong> (1) Terapkan empat tahap decision-making process (Intelligence, Design, Choice, Implementation) pada kasus ini — jelaskan apa yang harus dilakukan di setiap tahap, (2) identifikasi masalah information quality berdasarkan tujuh dimensi kualitas informasi, dan (3) jelaskan bagaimana faktor organizational inertia, politics, dan management filters mempengaruhi keputusan dalam kasus ini.</p>
+    <textarea class="essay-textarea" placeholder="Tulis jawabanmu di sini... (otomatis tersimpan di browser)" oninput="saveEssay(this, 'essay2'); countWords(this, 'wc2')"></textarea>
+    <div class="essay-meta">
+      <button onclick="clearEssay(this.parentElement.previousElementSibling, 'essay2', 'wc2')">Bersihkan</button>
+      <span id="wc2">0 kata</span>
+    </div>
+    <button class="toggle-answer" onclick="toggleAnswer('ma2')">▶ Lihat Pembahasan / Kunci Jawaban Model</button>
+    <div class="model-answer" id="ma2">
+      <h4>Kunci Jawaban Model</h4>
+      <p><strong>(1) Empat tahap decision-making:</strong></p>
+      <ul>
+        <li><em>Intelligence:</em> Identifikasi masalah — mengapa 4 dari 10 kota tier-2 merugi? Apakah karena demand rendah, biaya operasional tinggi, atau kompetisi ketat? Kumpulkan data tentang 15 kota target: populasi terkini, penetrasi smartphone, kebiasaan pesan makanan online, kehadiran kompetitor.</li>
+        <li><em>Design:</em> Eksplorasi alternatif solusi — (a) ekspansi agresif ke 15 kota sekaligus, (b) ekspansi bertahap 5 kota per batch, (c) pilot di 3 kota paling menjanjikan dulu, (d) tidak ekspansi dan fokus optimasi kota existing.</li>
+        <li><em>Choice:</em> Evaluasi setiap alternatif berdasarkan kriteria: projected ROI, market share potential, risiko kerugian, resource requirement. Gunakan sensitivity analysis untuk menguji berbagai skenario.</li>
+        <li><em>Implementation:</em> Eksekusi pilihan terbaik, tetapkan KPI (order volume target, break-even timeline), monitor progress mingguan, siapkan exit strategy jika target tidak tercapai.</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>(2) Masalah information quality:</strong></p>
+      <ul>
+        <li><em>Timeliness:</em> Data populasi sudah 3 tahun lalu — tidak mencerminkan kondisi terkini</li>
+        <li><em>Completeness:</em> Data kompetitor tidak lengkap — keputusan dibuat tanpa gambaran penuh</li>
+        <li><em>Accuracy:</em> Proyeksi demand berdasarkan asumsi yang belum tervalidasi — mungkin tidak merepresentasikan realitas</li>
+        <li><em>Validity:</em> Asumsi yang digunakan mungkin di luar range yang reasonable</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>(3) Faktor non-teknis:</strong></p>
+      <ul>
+        <li><em>Organizational politics:</em> VP Operations dan CFO memiliki interest berbeda — keputusan mungkin menjadi kompromi politik daripada solusi optimal</li>
+        <li><em>Management filters:</em> VP Operations mungkin memiliki bias optimisme (overconfidence), CFO mungkin memiliki bias loss aversion — keduanya menyaring informasi sesuai perspektif mereka</li>
+        <li><em>Organizational inertia:</em> Jika perusahaan terbiasa ekspansi agresif, akan sulit mengambil keputusan konservatif meskipun data mendukung</li>
+      </ul>
+    </div>
+  </div>
+  <!-- Essay 3 -->
+  <div class="essay-box">
+    <h3>Studi Kasus 3 · Predictive Analytics dan Automated Decision Making</h3>
+    <p style="font-size:0.8rem; color:#64748b;">Bobot: 25 poin · Estimasi: 10–12 menit</p>
+    <div class="essay-case">
+      <p><strong>Kasus:</strong></p>
+      <p>Bank Mandiri Digital meluncurkan fitur "Smart Credit" yang menggunakan predictive analytics untuk memproses aplikasi kredit mikro (pinjaman di bawah Rp 50 juta) secara otomatis dalam waktu 5 menit. Sistem menganalisis data transaksi rekening 12 bulan terakhir, riwayat pembayaran tagihan, data lokasi dari mobile banking, dan skor kredit dari biro kredit. Dalam 3 bulan pertama, sistem berhasil memproses 50.000 aplikasi dengan tingkat default hanya 2.1% (lebih rendah dari proses manual yang 3.8%). Namun, muncul masalah: (a) beberapa nasabah yang sebenarnya layak ditolak karena pola transaksi "tidak biasa" (freelancer, pekerja gig economy), (b) regulator mempertanyakan transparansi keputusan algoritma, dan (c) tim credit analyst merasa peran mereka terancam.</p>
+    </div>
+    <p style="margin-top:12px;"><strong>Pertanyaan:</strong> (1) Jelaskan bagaimana sistem "Smart Credit" mengimplementasikan konsep high-velocity automated decision making dan kaitkan dengan empat tahap decision-making process, (2) analisis trade-off antara kecepatan/efisiensi automated decision vs. kebutuhan human judgment — kapan keputusan sebaiknya tetap melibatkan manusia?, dan (3) rekomendasikan bagaimana Bank Mandiri Digital dapat menggunakan balanced scorecard untuk mengukur keberhasilan sistem ini dari empat perspektif.</p>
+    <textarea class="essay-textarea" placeholder="Tulis jawabanmu di sini... (otomatis tersimpan di browser)" oninput="saveEssay(this, 'essay3'); countWords(this, 'wc3')"></textarea>
+    <div class="essay-meta">
+      <button onclick="clearEssay(this.parentElement.previousElementSibling, 'essay3', 'wc3')">Bersihkan</button>
+      <span id="wc3">0 kata</span>
+    </div>
+    <button class="toggle-answer" onclick="toggleAnswer('ma3')">▶ Lihat Pembahasan / Kunci Jawaban Model</button>
+    <div class="model-answer" id="ma3">
+      <h4>Kunci Jawaban Model</h4>
+      <p><strong>(1) High-velocity automated decision making:</strong></p>
+      <ul>
+        <li>Sistem "Smart Credit" adalah contoh sempurna high-velocity automated decision making — keputusan dibuat dalam 5 menit, jauh lebih cepat dari kemampuan manusia</li>
+        <li><em>Intelligence (otomatis):</em> Sistem mengidentifikasi "masalah" — apakah nasabah layak kredit? Data dikumpulkan otomatis dari transaksi, tagihan, lokasi, skor kredit</li>
+        <li><em>Design (otomatis):</em> Algoritma mengevaluasi berbagai skenario risiko berdasarkan model prediktif yang sudah dilatih</li>
+        <li><em>Choice (otomatis):</em> Sistem memilih approve/reject berdasarkan threshold yang ditentukan</li>
+        <li><em>Implementation (otomatis):</em> Keputusan langsung dieksekusi — dana dicairkan atau aplikasi ditolak</li>
+        <li>Semua tahap ditangkap oleh algoritma software, membuat keputusan lebih cepat dari yang bisa dimonitor manusia</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>(2) Trade-off automated vs. human judgment:</strong></p>
+      <ul>
+        <li><em>Kelebihan automated:</em> Kecepatan (5 menit vs berhari-hari), konsistensi (tidak ada bias mood), skalabilitas (50.000 aplikasi), default rate lebih rendah (2.1% vs 3.8%)</li>
+        <li><em>Kelemahan automated:</em> Tidak bisa menangani kasus "tidak biasa" (freelancer, gig workers), kurang transparan (black box), tidak mempertimbangkan konteks kualitatif</li>
+        <li><em>Kapan perlu manusia:</em> Kasus edge (pola transaksi non-standar), jumlah pinjaman besar, nasabah dengan profil unik, kasus yang memerlukan penjelasan ke regulator</li>
+        <li><em>Solusi hybrid:</em> Automated untuk 80% kasus standar, eskalasi ke credit analyst untuk 20% kasus ambiguous</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>(3) Balanced Scorecard untuk Smart Credit:</strong></p>
+      <ul>
+        <li><em>Financial:</em> KPI — default rate, revenue dari bunga kredit, cost per application processed, ROI sistem</li>
+        <li><em>Business Process:</em> KPI — processing time (target < 5 menit), approval rate, system uptime, false rejection rate</li>
+        <li><em>Customer:</em> KPI — customer satisfaction score, NPS, complaint rate, time-to-disbursement</li>
+        <li><em>Learning & Growth:</em> KPI — model accuracy improvement over time, analyst reskilling rate, number of model iterations, regulatory compliance score</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+// Navigation
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// Essay functions
+function saveEssay(el, key) { localStorage.setItem('ch12_' + key, el.value); }
+function loadEssays() {
+  document.querySelectorAll('.essay-textarea').forEach((ta, i) => {
+    const key = 'essay' + (i + 1);
+    const saved = localStorage.getItem('ch12_' + key);
+    if (saved) { ta.value = saved; countWords(ta, 'wc' + (i + 1)); }
+  });
+}
+function clearEssay(ta, key, wcId) {
+  ta.value = '';
+  localStorage.removeItem('ch12_' + key);
+  document.getElementById(wcId).textContent = '0 kata';
+}
+function countWords(ta, wcId) {
+  const words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+  document.getElementById(wcId).textContent = words + ' kata';
+}
+function toggleAnswer(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+// Quiz Data
+const quizData = [
+  {
+    q: "1. A store manager deciding when to restock inventory based on predefined reorder points is an example of which type of decision?",
+    options: [
+      "A. Unstructured decision requiring executive judgment",
+      "B. Semi-structured decision needing partial human input",
+      "C. Structured decision that is repetitive and routine",
+      "D. Strategic decision made only at the board level"
+    ],
+    correct: 2,
+    explanation: "Structured decisions are repetitive and routine, and involve a definite procedure for handling them. Restocking inventory is a classic example of a structured decision at the operational level."
+  },
+  {
+    q: "2. Which stage of the decision-making process involves discovering, identifying, and understanding problems in the organization?",
+    options: [
+      "A. Design",
+      "B. Choice",
+      "C. Intelligence",
+      "D. Implementation"
+    ],
+    correct: 2,
+    explanation: "Intelligence consists of discovering, identifying, and understanding the problems occurring in the organization — why a problem exists, where, and what effects it is having on the firm."
+  },
+  {
+    q: "3. A CEO deciding whether to enter a new international market is an example of:",
+    options: [
+      "A. A structured decision handled by operational systems",
+      "B. An unstructured decision requiring judgment and insight",
+      "C. A semi-structured decision with clear procedures",
+      "D. An automated decision processed by algorithms"
+    ],
+    correct: 1,
+    explanation: "Unstructured decisions require the decision maker to provide judgment, evaluation, and insight. Deciding entrance or exit from markets is a classic unstructured decision made by senior management."
+  },
+  {
+    q: "4. According to behavioral models, how does actual managerial behavior differ from the classical model?",
+    options: [
+      "A. Managers are more systematic and organized than the classical model predicts",
+      "B. Managers follow the five classical functions precisely as described in theory",
+      "C. Actual behavior is less systematic, more informal, more reactive, and less organized",
+      "D. Managers spend most of their time on long-term strategic planning activities"
+    ],
+    correct: 2,
+    explanation: "Actual behavior of managers appears to be less systematic, more informal, less reflective, more reactive, and less well organized than the classical model."
+  },
+  {
+    q: "5. In Mintzberg's framework, when a manager receives up-to-date information and redistributes it to those who need it, they are performing which role?",
+    options: [
+      "A. Decisional role as a resource allocator",
+      "B. Interpersonal role as a figurehead for the company",
+      "C. Informational role as the nerve center of the organization",
+      "D. Interpersonal role as a liaison between departments"
+    ],
+    correct: 2,
+    explanation: "In informational roles, managers act as the nerve centers of their organizations, receiving the most concrete, up-to-date information and redistributing it to those who need to be aware of it."
+  },
+  {
+    q: "6. What does Business Intelligence (BI) primarily describe?",
+    options: [
+      "A. The cognitive ability of managers to interpret complex data patterns",
+      "B. The infrastructure for warehousing, integrating, reporting, and analyzing business data",
+      "C. A specific software product sold exclusively by Oracle Corporation",
+      "D. The process of hiring intelligent employees for data analysis roles"
+    ],
+    correct: 1,
+    explanation: "Business intelligence (BI) is a term used to describe the infrastructure for warehousing, integrating, reporting, and analyzing data that come from the business environment, including big data."
+  },
+  {
+    q: "7. Which information quality dimension asks: 'Are data available when needed?'",
+    options: [
+      "A. Completeness",
+      "B. Accuracy",
+      "C. Timeliness",
+      "D. Validity"
+    ],
+    correct: 2,
+    explanation: "Timeliness is the information quality dimension that asks whether data are available when needed."
+  },
+  {
+    q: "8. High-frequency traders executing trades in under 30 milliseconds is an example of:",
+    options: [
+      "A. Semi-structured decision making by middle management",
+      "B. Classical model of management with careful planning",
+      "C. High-velocity automated decision making by algorithms",
+      "D. Unstructured decision making requiring human judgment"
+    ],
+    correct: 2,
+    explanation: "In high-velocity decision environments, the intelligence, design, choice, and implementation parts of the decision-making process are captured by the software's algorithms. Organizations make decisions faster than what managers can monitor or control."
+  },
+  {
+    q: "9. What is the key difference between Business Intelligence (BI) and Business Analytics (BA)?",
+    options: [
+      "A. BI focuses on infrastructure while BA focuses on tools and techniques for analyzing data",
+      "B. BI is used only by senior management while BA is used only by operational staff",
+      "C. BI uses only structured data while BA uses only unstructured data sources",
+      "D. BI is a free open-source tool while BA requires expensive proprietary licenses"
+    ],
+    correct: 0,
+    explanation: "BI describes the infrastructure for warehousing, integrating, reporting, and analyzing data. BA focuses more on tools and techniques for analyzing and understanding data."
+  },
+  {
+    q: "10. Which BI analytic functionality allows users to move from a high-level summary to a more detailed view?",
+    options: [
+      "A. Parameterized reports",
+      "B. Production reports",
+      "C. Drill down",
+      "D. Forecasting models"
+    ],
+    correct: 2,
+    explanation: "Drill down is the ability to move from a high-level summary to a more detailed view."
+  },
+  {
+    q: "11. Which system is the primary BI delivery platform for semi-structured decisions?",
+    options: [
+      "A. Transaction Processing Systems (TPS) for daily operations",
+      "B. Decision Support Systems (DSS) for analytical users",
+      "C. Executive Support Systems (ESS) for senior leadership",
+      "D. Management Information Systems (MIS) for routine monitoring"
+    ],
+    correct: 1,
+    explanation: "Decision-support systems (DSS) are the BI delivery platform for semi-structured decisions, used by 'super users' and keen business analysts who create their own reports and use sophisticated analytics."
+  },
+  {
+    q: "12. The Balanced Scorecard framework measures firm performance along how many dimensions?",
+    options: [
+      "A. Three: financial, operational, and customer",
+      "B. Four: financial, business process, customer, and learning/growth",
+      "C. Five: financial, process, customer, innovation, and sustainability",
+      "D. Two: internal performance and external market position"
+    ],
+    correct: 1,
+    explanation: "The balanced scorecard focuses on measurable outcomes on four dimensions of firm performance: financial, business process, customer, and learning and growth."
+  },
+  {
+    q: "13. What are the three key elements of a Decision Support System (DSS)?",
+    options: [
+      "A. Hardware, software, and telecommunications infrastructure",
+      "B. Model base, database, and user interface",
+      "C. Input controls, processing controls, and output controls",
+      "D. Planning module, execution module, and reporting module"
+    ],
+    correct: 1,
+    explanation: "The key elements of DSS are: model base (collection of decision models), database (facts and information), and user interface (systems and procedures for user interaction)."
+  },
+  {
+    q: "14. Predictive analytics use which combination of methods to forecast future trends?",
+    options: [
+      "A. Only historical financial statements and annual reports from competitors",
+      "B. Statistical analysis, data mining, historical data, and assumptions about future conditions",
+      "C. Exclusively real-time sensor data from IoT devices without historical context",
+      "D. Manual surveys and focus groups conducted by marketing departments"
+    ],
+    correct: 1,
+    explanation: "Predictive analytics use statistical analysis, data mining techniques, historical data, and assumptions about future conditions to predict future trends and behavior patterns."
+  },
+  {
+    q: "15. When decisions taken by a firm represent a balancing of various interest groups rather than the best solution, this illustrates:",
+    options: [
+      "A. The effectiveness of the balanced scorecard approach",
+      "B. The impact of organizational politics on decision making",
+      "C. The success of automated high-velocity decision systems",
+      "D. The proper functioning of management information systems"
+    ],
+    correct: 1,
+    explanation: "Decisions taken by a firm often represent a balancing of the firm's various interest groups rather than the best solution to the problem. This is the effect of organizational politics."
+  },
+  {
+    q: "16. What does sensitivity analysis do in a DSS context?",
+    options: [
+      "A. Measures how sensitive employees are to organizational changes",
+      "B. Asks what-if questions repeatedly to predict outcomes when variables change",
+      "C. Detects unauthorized access attempts on the database system",
+      "D. Evaluates the emotional impact of decisions on stakeholders"
+    ],
+    correct: 1,
+    explanation: "Sensitivity analysis models ask what-if questions repeatedly to predict a range of outcomes when one or more variables are changed multiple times."
+  },
+  {
+    q: "17. Executive Support Systems (ESS) get their corporate data primarily from which sources?",
+    options: [
+      "A. Manual data entry by executive assistants and secretaries",
+      "B. Existing enterprise applications such as ERP, SCM, and CRM",
+      "C. External social media platforms and public news websites only",
+      "D. Direct customer surveys and feedback forms exclusively"
+    ],
+    correct: 1,
+    explanation: "Corporate data for contemporary ESS are supplied by the firm's existing enterprise applications (enterprise resource planning, supply chain management, and customer relationship management)."
+  },
+  {
+    q: "18. In the BI user classification, which group represents approximately 80% of employees?",
+    options: [
+      "A. Power users who produce reports and analytical models",
+      "B. IT developers who build the BI infrastructure from scratch",
+      "C. Casual users who consume BI output such as reports and dashboards",
+      "D. Business analysts who create forecasts and statistical models"
+    ],
+    correct: 2,
+    explanation: "Casual users are consumers of BI output and represent approximately 80% of employees. They include customers/suppliers, operational employees, senior managers, and managers/staff."
+  },
+  {
+    q: "19. Which of the following is NOT one of the five classical functions of managers?",
+    options: [
+      "A. Planning",
+      "B. Innovating",
+      "C. Coordinating",
+      "D. Controlling"
+    ],
+    correct: 1,
+    explanation: "The five classical functions of managers are: planning, organizing, coordinating, deciding, and controlling. Innovating is not one of the classical functions."
+  },
+  {
+    q: "20. Location analytics gains business insight from which component of data?",
+    options: [
+      "A. The temporal sequence in which transactions were recorded",
+      "B. The geographic component including mobile phone and sensor data",
+      "C. The financial value associated with each individual data record",
+      "D. The organizational hierarchy of the person who created the data"
+    ],
+    correct: 1,
+    explanation: "Location analytics is the ability to gain business insight from the location (geographic) component of data, including location data from mobile phones, output from sensors or scanning devices, and data from maps."
+  }
+];
+// Build Quiz
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  quizData.forEach((item, i) => {
+    let optionsHtml = item.options.map((opt, j) =>
+      `<label class="quiz-option" data-q="${i}" data-opt="${j}" onclick="selectOption(this, ${i}, ${j})">${opt}</label>`
+    ).join('');
+    container.innerHTML += `
+      <div class="quiz-question" id="qq-${i}">
+        <p>${item.q}</p>
+        ${optionsHtml}
+        <div class="quiz-feedback" id="fb-${i}"></div>
+      </div>`;
+  });
+}
+
+let userAnswers = new Array(quizData.length).fill(-1);
+
+function selectOption(el, qIndex, optIndex) {
+  if (document.getElementById('submit-quiz').disabled) return;
+  const options = document.querySelectorAll(`[data-q="${qIndex}"]`);
+  options.forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  userAnswers[qIndex] = optIndex;
+}
+
+function submitQuiz() {
+  let score = 0;
+  quizData.forEach((item, i) => {
+    const options = document.querySelectorAll(`[data-q="${i}"]`);
+    const fb = document.getElementById(`fb-${i}`);
+    options.forEach(o => {
+      o.style.pointerEvents = 'none';
+      const optIdx = parseInt(o.dataset.opt);
+      if (optIdx === item.correct) o.classList.add('correct');
+      if (optIdx === userAnswers[i] && userAnswers[i] !== item.correct) o.classList.add('wrong');
+    });
+    if (userAnswers[i] === item.correct) {
+      score++;
+      fb.className = 'quiz-feedback show correct';
+      fb.textContent = '\u2713 Correct! ' + item.explanation;
+    } else {
+      fb.className = 'quiz-feedback show wrong';
+      fb.textContent = '\u2717 Incorrect. ' + item.explanation;
+    }
+  });
+  const scoreDiv = document.getElementById('quiz-score');
+  scoreDiv.style.display = 'block';
+  scoreDiv.querySelector('h3').textContent = `Score: ${score} / ${quizData.length}`;
+  const pct = Math.round((score / quizData.length) * 100);
+  let msg = pct >= 80 ? '\uD83C\uDF89 Excellent!' : pct >= 60 ? '\uD83D\uDC4D Good job, review the missed topics.' : '\uD83D\uDCDA Keep studying! Review the material above.';
+  scoreDiv.querySelector('p').textContent = `${pct}% \u2014 ${msg}`;
+  document.getElementById('submit-quiz').disabled = true;
+  document.getElementById('reset-quiz').style.display = 'inline-block';
+}
+
+function resetQuiz() {
+  userAnswers = new Array(quizData.length).fill(-1);
+  document.getElementById('submit-quiz').disabled = false;
+  document.getElementById('reset-quiz').style.display = 'none';
+  document.getElementById('quiz-score').style.display = 'none';
+  buildQuiz();
+}
+
+// Initialize
+buildQuiz();
+loadEssays();
+</script>
+</body>
+</html>

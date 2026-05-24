@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Managing Knowledge and Artificial Intelligence – Study Guide</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; }
+    header { background: #1a237e; padding: 24px 40px; }
+    header h1 { font-size: 1.8rem; color: #fff; display: flex; align-items: center; gap: 10px; }
+    header p { color: #90caf9; font-size: 0.9rem; margin-top: 4px; }
+    nav { background: #1565c0; display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 40px; }
+    nav button { background: transparent; border: none; color: #bbdefb; padding: 8px 14px; cursor: pointer; border-radius: 6px; font-size: 0.85rem; transition: background 0.2s; }
+    nav button:hover, nav button.active { background: #0d47a1; color: #fff; }
+    .section { display: none; padding: 32px 40px; max-width: 960px; margin: 0 auto; }
+    .section.active { display: block; }
+    h2 { color: #64b5f6; font-size: 1.4rem; margin-bottom: 16px; border-bottom: 2px solid #1565c0; padding-bottom: 8px; }
+    h3 { color: #90caf9; font-size: 1.1rem; margin: 20px 0 8px; }
+    p, li { line-height: 1.7; color: #cbd5e1; font-size: 0.95rem; }
+    ul, ol { padding-left: 20px; margin-bottom: 12px; }
+    .card { background: #1e293b; border-left: 4px solid #1565c0; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+    .card.green { border-left-color: #2e7d32; }
+    .card.orange { border-left-color: #e65100; }
+    .card.purple { border-left-color: #6a1b9a; }
+    .card.teal { border-left-color: #00695c; }
+    .tag { display: inline-block; background: #0d47a1; color: #90caf9; font-size: 0.75rem; padding: 2px 8px; border-radius: 12px; margin-bottom: 6px; }
+    strong { color: #e2e8f0; }
+    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+    .pillar { background: #1e293b; border-radius: 8px; padding: 14px; text-align: center; border-top: 3px solid #1565c0; }
+    .pillar h4 { color: #64b5f6; margin-bottom: 6px; font-size: 0.95rem; }
+    .pillar p { font-size: 0.82rem; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th { background: #1565c0; color: #fff; padding: 10px; text-align: left; font-size: 0.9rem; }
+    td { padding: 10px; font-size: 0.88rem; border-bottom: 1px solid #334155; }
+    tr:nth-child(even) { background: #1e293b; }
+    tr:nth-child(odd) { background: #0f172a; }
+    /* Quiz Styles */
+    .quiz-question { background: #1e293b; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    .quiz-question p { color: #e2e8f0; font-weight: 600; margin-bottom: 12px; }
+    .quiz-option { display: block; padding: 10px 14px; margin: 6px 0; border-radius: 6px; cursor: pointer; background: #0f172a; border: 1px solid #334155; transition: all 0.2s; }
+    .quiz-option:hover { border-color: #1565c0; background: #1a2744; }
+    .quiz-option.selected { border-color: #42a5f5; background: #1a2744; }
+    .quiz-option.correct { border-color: #2e7d32; background: #1b3a1b; color: #81c784; }
+    .quiz-option.wrong { border-color: #c62828; background: #3a1b1b; color: #ef9a9a; }
+    .quiz-feedback { margin-top: 8px; font-size: 0.85rem; padding: 8px 12px; border-radius: 6px; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct { background: #1b3a1b; color: #81c784; }
+    .quiz-feedback.wrong { background: #3a1b1b; color: #ef9a9a; }
+    #quiz-score { background: #1e293b; padding: 20px; border-radius: 8px; text-align: center; margin-top: 20px; display: none; }
+    #quiz-score h3 { color: #64b5f6; font-size: 1.3rem; }
+    .btn { background: #1565c0; color: #fff; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; margin-top: 16px; }
+    .btn:hover { background: #0d47a1; }
+    .btn:disabled { background: #334155; cursor: not-allowed; }
+    /* Essay */
+    .essay-box { background: #1e293b; border-radius: 8px; padding: 20px; margin-bottom: 24px; }
+    .essay-box h3 { color: #64b5f6; margin-bottom: 10px; }
+    .essay-box p { font-size: 0.9rem; }
+    .essay-case { background: #0f172a; border-left: 3px solid #e65100; padding: 16px; border-radius: 6px; margin: 12px 0; }
+    .essay-case p { font-size: 0.88rem; color: #cbd5e1; }
+    .essay-textarea { width: 100%; min-height: 140px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #e2e8f0; padding: 12px; font-size: 0.9rem; font-family: 'Segoe UI', sans-serif; resize: vertical; margin-top: 12px; }
+    .essay-textarea::placeholder { color: #64748b; }
+    .essay-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+    .essay-meta span { font-size: 0.8rem; color: #64748b; }
+    .essay-meta button { background: #334155; color: #cbd5e1; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+    .essay-meta button:hover { background: #475569; }
+    .model-answer { background: #1a2744; border: 1px solid #1565c0; border-radius: 6px; padding: 16px; margin-top: 12px; display: none; }
+    .model-answer h4 { color: #64b5f6; margin-bottom: 8px; }
+    .model-answer p, .model-answer li { font-size: 0.85rem; }
+    .toggle-answer { background: #e65100; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; margin-top: 12px; }
+    .toggle-answer:hover { background: #bf360c; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>🧠 Managing Knowledge and Artificial Intelligence</h1>
+  <p>Chapter 11 · Manajemen Sistem Informasi CSIM603182 · Universitas Indonesia</p>
+</header>
+<nav>
+  <button class="active" onclick="showSection('km')">1. Knowledge Management</button>
+  <button onclick="showSection('dimensions')">2. Dimensions of Knowledge</button>
+  <button onclick="showSection('valuechain')">3. KM Value Chain & Systems</button>
+  <button onclick="showSection('ai')">4. Artificial Intelligence</button>
+  <button onclick="showSection('techniques')">5. AI Techniques</button>
+  <button onclick="showSection('enterprise')">6. Enterprise-Wide KMS</button>
+  <button onclick="showSection('kwork')">7. Knowledge Workers</button>
+  <button onclick="showSection('quiz')">🎯 Quiz</button>
+  <button onclick="showSection('essay')">✍️ Soal Essay</button>
+</nav>
+<!-- SECTION 1: Knowledge Management -->
+<div id="km" class="section active">
+  <h2>1. Knowledge Management in Organizations</h2>
+
+  <div class="card">
+    <span class="tag">Key Definition</span>
+    <h3>Knowledge Management</h3>
+    <p><strong>Knowledge management</strong> refers to the set of business processes developed in an organization to create, store, transfer, and apply knowledge. It has become an important theme at many large business firms as managers realize that much of their firm's value depends on the firm's ability to create and manage knowledge.</p>
+  </div>
+
+  <div class="card green">
+    <span class="tag">Key Concept</span>
+    <h3>Organizational Learning</h3>
+    <p><strong>Organizational learning</strong> describes how organizations that learn adjust their behavior to reflect that learning by creating new business processes and by changing patterns of management decision making. Like humans, organizations create and gather knowledge using a variety of organizational learning mechanisms.</p>
+  </div>
+
+  <div class="card orange">
+    <span class="tag">Important</span>
+    <h3>Why Knowledge Management Matters</h3>
+    <p>Knowledge management has become critical because much of a firm's value depends on its ability to create and manage knowledge. Organizations must develop systematic processes to capture, organize, and distribute knowledge across the enterprise to maintain competitive advantage.</p>
+  </div>
+
+  <h3>The Four Processes of Knowledge Management</h3>
+  <div class="pillars">
+    <div class="pillar"><h4>📥 Create</h4><p>Generate new knowledge through research, experience, and innovation</p></div>
+    <div class="pillar"><h4>💾 Store</h4><p>Capture and preserve knowledge in accessible repositories</p></div>
+    <div class="pillar"><h4>🔄 Transfer</h4><p>Share knowledge across the organization through various channels</p></div>
+    <div class="pillar"><h4>⚡ Apply</h4><p>Use knowledge to improve decisions and business processes</p></div>
+  </div>
+</div>
+<!-- SECTION 2: Dimensions of Knowledge -->
+<div id="dimensions" class="section">
+  <h2>2. Important Dimensions of Knowledge</h2>
+
+  <div class="card">
+    <span class="tag">Dimension 1</span>
+    <h3>Knowledge Is a Firm Asset</h3>
+    <ul>
+      <li>Knowledge is an <strong>intangible asset</strong></li>
+      <li>The transformation of data into useful information and knowledge requires organizational resources</li>
+      <li>Knowledge is <strong>not subject to the law of diminishing returns</strong> as are physical assets — instead it experiences network effects because its value increases as more people share it</li>
+    </ul>
+  </div>
+
+  <div class="card green">
+    <span class="tag">Dimension 2</span>
+    <h3>Knowledge Has Different Forms</h3>
+    <ul>
+      <li>Knowledge can be either <strong>tacit</strong> or <strong>explicit</strong> (codified)</li>
+      <li>Knowledge involves know-how, craft, and skill</li>
+      <li>Knowledge involves knowing how to follow procedures</li>
+      <li>Knowledge involves knowing <strong>why</strong>, not simply when, things happen (causality)</li>
+    </ul>
+  </div>
+
+  <div class="card purple">
+    <span class="tag">Dimension 3</span>
+    <h3>Knowledge Has a Location</h3>
+    <ul>
+      <li>Knowledge is a <strong>cognitive event</strong> involving mental models and maps of individuals</li>
+      <li>There is both a social and an individual basis of knowledge</li>
+      <li>Knowledge is <strong>"sticky"</strong> (hard to move), situated (enmeshed in a firm's culture), and contextual (works only in certain situations)</li>
+    </ul>
+  </div>
+
+  <div class="card teal">
+    <span class="tag">Dimension 4</span>
+    <h3>Knowledge Is Situational</h3>
+    <ul>
+      <li>Knowledge is <strong>conditional</strong> — knowing when to apply a procedure is just as important as knowing the procedure itself</li>
+      <li>Knowledge is related to context — you must know how to use a certain tool and under what circumstances</li>
+    </ul>
+  </div>
+
+  <h3>Tacit vs. Explicit Knowledge</h3>
+  <table>
+    <tr><th>Tacit Knowledge</th><th>Explicit Knowledge</th></tr>
+    <tr><td>Resides in the minds of individuals</td><td>Documented in formal language</td></tr>
+    <tr><td>Difficult to articulate and transfer</td><td>Easy to communicate and share</td></tr>
+    <tr><td>Gained through experience</td><td>Found in manuals, databases, procedures</td></tr>
+    <tr><td>Example: A chef's intuition for seasoning</td><td>Example: A recipe book with exact measurements</td></tr>
+  </table>
+</div>
+<!-- SECTION 3: KM Value Chain & Systems -->
+<div id="valuechain" class="section">
+  <h2>3. The Knowledge Management Value Chain & Types of KMS</h2>
+
+  <div class="card">
+    <span class="tag">Framework</span>
+    <h3>The Knowledge Management Value Chain</h3>
+    <p>Knowledge management today involves both <strong>information systems activities</strong> and a host of enabling <strong>management and organizational activities</strong>. The value chain shows how knowledge flows from acquisition through application.</p>
+  </div>
+
+  <h3>Information System Activities</h3>
+  <div class="pillars">
+    <div class="pillar"><h4>Acquire</h4><p>Business analytics, data mining, neural networks, machine learning, knowledge workstations, expert knowledge networks</p></div>
+    <div class="pillar"><h4>Store</h4><p>Content management systems, knowledge databases, expert systems</p></div>
+    <div class="pillar"><h4>Disseminate</h4><p>Portals, search engines, collaboration and social business tools</p></div>
+    <div class="pillar"><h4>Apply</h4><p>Decision support systems, enterprise applications, robotics</p></div>
+  </div>
+
+  <h3>Management and Organizational Activities</h3>
+  <div class="card green">
+    <ul>
+      <li><strong>Knowledge culture</strong> — fostering an environment that values knowledge sharing</li>
+      <li><strong>Communities of practice</strong> — groups of professionals who share expertise</li>
+      <li><strong>Social networks</strong> — informal connections that facilitate knowledge flow</li>
+      <li><strong>Organizational routines</strong> — established processes for handling knowledge</li>
+      <li><strong>Training and collaboration</strong> — formal programs to develop and share skills</li>
+    </ul>
+  </div>
+
+  <h3>Outputs of the Value Chain</h3>
+  <div class="card orange">
+    <ul>
+      <li>New IT-based business processes</li>
+      <li>New products and services</li>
+      <li>New markets</li>
+    </ul>
+  </div>
+
+  <h3>Three Major Types of Knowledge Management Systems</h3>
+  <table>
+    <tr><th>Type</th><th>Description</th><th>Examples</th></tr>
+    <tr>
+      <td><strong>Enterprise-Wide KMS</strong></td>
+      <td>General-purpose, integrated, firmwide efforts to collect, store, disseminate, and use digital content and knowledge</td>
+      <td>Enterprise content management systems, collaboration tools, learning management systems</td>
+    </tr>
+    <tr>
+      <td><strong>Knowledge Work Systems</strong></td>
+      <td>Specialized workstations and systems that enable scientists, engineers, and other knowledge workers to create and discover new knowledge</td>
+      <td>Computer-aided design (CAD), virtual reality systems</td>
+    </tr>
+    <tr>
+      <td><strong>"Intelligent" Techniques</strong></td>
+      <td>Tools for discovering patterns and applying knowledge to discrete decisions and knowledge domains</td>
+      <td>Data mining, neural networks, expert systems, machine learning, NLP, computer vision, robotics, genetic algorithms, intelligent agents</td>
+    </tr>
+  </table>
+</div>
+<!-- SECTION 4: Artificial Intelligence -->
+<div id="ai" class="section">
+  <h2>4. Artificial Intelligence</h2>
+
+  <div class="card">
+    <span class="tag">Definition</span>
+    <h3>What Is Artificial Intelligence?</h3>
+    <p><strong>AI</strong> involves the attempt to build computer systems that think and act like humans. Humans see, hear, and communicate with natural languages, make decisions, plan for the future, achieve goals, perceive patterns in their environments, and learn, among many other capabilities.</p>
+  </div>
+
+  <div class="card green">
+    <span class="tag">Capabilities</span>
+    <h3>What AI Can Do Today</h3>
+    <p>AI systems today can perform many tasks that would be impossible for humans to accomplish, and can equal or come close to humans in tasks such as interpreting CT scans, recognizing faces and voices, playing games like chess or Go, or besting human experts in certain well-defined tasks.</p>
+  </div>
+
+  <h3>Major Types of AI Techniques</h3>
+  <table>
+    <tr><th>Technique</th><th>Description</th></tr>
+    <tr><td><strong>Expert Systems</strong></td><td>Represent the knowledge of experts as a set of rules that can assist human decision makers</td></tr>
+    <tr><td><strong>Machine Learning</strong></td><td>Software that can identify patterns in very large databases without explicit programming, though with significant human training</td></tr>
+    <tr><td><strong>Neural Networks & Deep Learning</strong></td><td>Algorithms loosely based on human neurons that classify objects into known categories; deep learning uses multiple layers to reveal underlying patterns</td></tr>
+    <tr><td><strong>Genetic Algorithms</strong></td><td>Algorithms based on evolutionary natural selection and mutation for optimization and search problems</td></tr>
+    <tr><td><strong>Natural Language Processing</strong></td><td>Algorithms that make it possible for a computer to understand and analyze natural human language</td></tr>
+    <tr><td><strong>Computer Vision Systems</strong></td><td>Systems that can view and extract information from real-world images</td></tr>
+    <tr><td><strong>Robotics</strong></td><td>Machines that can substitute for human movements with computer systems for control and information processing</td></tr>
+    <tr><td><strong>Intelligent Agents</strong></td><td>Software agents that use built-in or learned knowledge to perform specific tasks or services for an individual</td></tr>
+  </table>
+</div>
+<!-- SECTION 5: AI Techniques in Detail -->
+<div id="techniques" class="section">
+  <h2>5. AI Techniques in Detail</h2>
+
+  <div class="card">
+    <span class="tag">Expert Systems</span>
+    <h3>Expert Systems</h3>
+    <p><strong>Expert systems</strong> capture the knowledge of individual experts in an organization through in-depth interviews, and represent that knowledge as sets of rules. These rules are then converted into computer code in the form of IF-THEN rules.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">How They Work:</h4>
+    <ul>
+      <li>Expert systems model human knowledge as a set of rules collectively called the <strong>knowledge base</strong></li>
+      <li>The <strong>inference engine</strong> works by searching through the rules and firing those rules that are triggered by facts the user gathers and enters</li>
+    </ul>
+    <h4 style="color:#90caf9; margin-top:12px;">Benefits:</h4>
+    <ul>
+      <li>Improved decisions, reduced errors, reduced costs</li>
+      <li>Reduced training time, better quality and service</li>
+      <li>Used for granting credit decisions and diagnosing equipment problems</li>
+    </ul>
+    <h4 style="color:#e65100; margin-top:12px;">Limitations:</h4>
+    <ul>
+      <li>Experts can't always explain how they make decisions</li>
+      <li>The knowledge base can become chaotic as rules reach into the thousands</li>
+      <li>Not useful for dealing with unstructured problems</li>
+      <li>Do not use real-time data to guide their decisions</li>
+    </ul>
+  </div>
+
+  <div class="card green">
+    <span class="tag">Machine Learning</span>
+    <h3>Machine Learning</h3>
+    <p><strong>Machine learning</strong> is based on an entirely different AI paradigm than expert systems. In machine learning there are no experts, and there is no effort to write computer code for rules reflecting an expert's understanding. Instead, ML begins with very large data sets with tens to hundreds of millions of data points and automatically finds patterns and relationships by analyzing a large set of examples and making a statistical inference.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">Supervised Learning:</h4>
+    <p>The system is "trained" by providing specific examples of desired inputs and outputs identified by humans in advance. Example: developing autonomous vehicles that recognize objects like people, cars, buildings, and road lines.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">Unsupervised Learning:</h4>
+    <p>Humans do not feed the system examples. Instead, the system processes the development database and reports whatever patterns it finds. Example: detecting human faces from 10 million YouTube photos without labeled training data.</p>
+    <h4 style="color:#e65100; margin-top:12px;">Limitations:</h4>
+    <ul>
+      <li>Cannot explain how the system arrived at a particular solution</li>
+      <li>Many significant problems do not have binary solutions</li>
+      <li>May recommend actions that are illegal or immoral</li>
+    </ul>
+  </div>
+  <div class="card purple">
+    <span class="tag">Neural Networks</span>
+    <h3>Neural Networks and Deep Learning</h3>
+    <p>A <strong>neural network</strong> is composed of interconnected units called neurons. Each neuron can take data from other neurons, and transfer data to other neurons in the system. Neural networks are pattern detection programs that learn patterns from large quantities of data by sifting through the data and finding pathways through the network of thousands of neurons.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">Deep Learning:</h4>
+    <p>"Deep learning" neural networks are more complex, with many layers of transformation of the input data to produce a target output. Collections of neurons are called nodes or layers. Deep learning networks work in a hierarchical fashion to detect patterns.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">Applications:</h4>
+    <table>
+      <tr><th>Functionality</th><th>Inputs</th><th>Application</th></tr>
+      <tr><td>Computer vision</td><td>Millions of digital images</td><td>Photo tagging, facial recognition, autonomous vehicles</td></tr>
+      <tr><td>Speech recognition</td><td>Digital soundtracks, voices</td><td>Digital assistants, chatbots, help centers</td></tr>
+      <tr><td>Machine controls</td><td>IoT sensor data</td><td>Preventive maintenance, quality control</td></tr>
+      <tr><td>Language translation</td><td>Millions of sentences</td><td>Translate between languages</td></tr>
+      <tr><td>Transaction analysis</td><td>Loan applications, stock trades</td><td>Fraud control, stock market predictions</td></tr>
+      <tr><td>Targeted online ads</td><td>Browser histories</td><td>Programmatic advertising</td></tr>
+    </table>
+    <h4 style="color:#e65100; margin-top:12px;">Limitations:</h4>
+    <ul>
+      <li>Require very large data sets to identify patterns</li>
+      <li>Many patterns in large data sets are ephemeral</li>
+      <li>In many important decision situations there are no large data sets</li>
+    </ul>
+  </div>
+
+  <div class="card teal">
+    <span class="tag">Genetic Algorithms</span>
+    <h3>Genetic Algorithms</h3>
+    <p><strong>Genetic algorithms</strong> are useful for finding the optimal solution for a specific problem by examining a very large number of alternative solutions for that problem.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">How They Work:</h4>
+    <ul>
+      <li>Search a population of randomly generated strings of binary digits to identify the best possible solution</li>
+      <li>As solutions alter and combine, the worst ones are discarded and the better ones survive to produce even better solutions</li>
+      <li>Used to solve problems that are very dynamic and complex, involving hundreds or thousands of variables or formulas</li>
+      <li>Expedite the solution because they can evaluate many solution alternatives quickly</li>
+    </ul>
+  </div>
+  <div class="card orange">
+    <span class="tag">NLP, Vision & Robotics</span>
+    <h3>Natural Language Processing, Computer Vision & Robotics</h3>
+    <h4 style="color:#90caf9;">Natural Language Processing (NLP):</h4>
+    <p>Makes it possible for a computer to understand and analyze natural language — language that human beings instinctively use, not language specially formatted to be understood by computers.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">Computer Vision Systems:</h4>
+    <p>Deal with how computers can emulate the human visual system to view and extract information from real-world images. Such systems incorporate image processing, pattern recognition, and image understanding.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">Robotics:</h4>
+    <p>Deals with the design, construction, operation, and use of movable machines that can substitute for humans along with computer systems for their control, sensory feedback, and information processing. Often used in dangerous environments (bomb detection), manufacturing, military operations (drones), and medical procedures (surgical robots).</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">Intelligent Agents</span>
+    <h3>Intelligent Agents</h3>
+    <p><strong>Intelligent agents</strong> are software programs that work in the background without direct human intervention to carry out specific tasks for an individual user, business process, or software application. The agent uses a limited built-in or learned knowledge base to accomplish tasks or make decisions on the user's behalf, such as deleting junk email or scheduling appointments.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">Chatbots:</h4>
+    <p><strong>Chatbots</strong> (chatterbots) are software agents designed to simulate a conversation with one or more human users via textual or auditory methods. They try to understand what you type or say and respond by answering questions or executing tasks.</p>
+  </div>
+</div>
+<!-- SECTION 6: Enterprise-Wide KMS -->
+<div id="enterprise" class="section">
+  <h2>6. Systems for Enterprise-Wide Knowledge Management</h2>
+
+  <div class="card">
+    <span class="tag">ECM</span>
+    <h3>Enterprise Content Management Systems</h3>
+    <p><strong>Enterprise content management (ECM)</strong> systems help organizations manage both structured and unstructured information.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">Structured Knowledge:</h4>
+    <p>Explicit knowledge that exists in formal documents as well as in formal rules that organizations derive by observing experts and their decision-making behaviors.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">Semistructured/Unstructured:</h4>
+    <p>Information in folders, messages, memos, proposals, emails, graphics, electronic slide presentations, and even videos created in different formats and stored in many locations.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">ECM Capabilities:</h4>
+    <ul>
+      <li>Create/Capture content</li>
+      <li>Tag and classify content</li>
+      <li>Store/Retrieve from unified repository</li>
+      <li>Manage/Review content lifecycle</li>
+      <li>Distribute/Publish to stakeholders</li>
+    </ul>
+  </div>
+
+  <div class="card green">
+    <span class="tag">Expertise Location</span>
+    <h3>Locating and Sharing Expertise</h3>
+    <ul>
+      <li><strong>Online directories</strong> of corporate experts and their profiles with details about job experience, projects, publications, and educational degrees</li>
+      <li>Repositories of expert-generated content</li>
+      <li>Social networking and social business tools enable users to bookmark web pages of interest</li>
+    </ul>
+  </div>
+
+  <div class="card purple">
+    <span class="tag">LMS</span>
+    <h3>Learning Management Systems</h3>
+    <ul>
+      <li>A <strong>LMS</strong> provides tools for the management, delivery, tracking, and assessment of various types of employee learning and training</li>
+      <li>Consolidates mixed-media training, automates course selection and administration, assembles and delivers learning content, and measures learning effectiveness</li>
+      <li><strong>MOOCs</strong> (Massive Open Online Courses) — online courses made available via the web to very large numbers of participants; businesses use them to educate employees</li>
+    </ul>
+  </div>
+</div>
+<!-- SECTION 7: Knowledge Workers -->
+<div id="kwork" class="section">
+  <h2>7. Knowledge Workers and Knowledge Work Systems</h2>
+
+  <div class="card">
+    <span class="tag">Definition</span>
+    <h3>Knowledge Workers</h3>
+    <p><strong>Knowledge workers</strong> include researchers, designers, architects, scientists, and engineers who primarily create knowledge and information for the organization.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">Key Roles:</h4>
+    <ul>
+      <li>Keeping the organization current in knowledge as it develops in the external world — in technology, science, social thought, and the arts</li>
+      <li>Serving as internal consultants regarding the areas of their knowledge, the changes taking place, and opportunities</li>
+      <li>Acting as change agents, evaluating, initiating, and promoting change projects</li>
+    </ul>
+  </div>
+
+  <div class="card green">
+    <span class="tag">KWS</span>
+    <h3>Knowledge Work Systems (KWS)</h3>
+    <p><strong>Knowledge work systems</strong> are systems with powerful graphics, analytical tools, and communications and document management capabilities. They require sufficient computing power to handle sophisticated graphics or complex calculations necessary for scientific researchers, engineers, and product designers.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">Examples:</h4>
+    <ul>
+      <li><strong>CAD</strong> (Computer-Aided Design) — automates creation and revision of designs</li>
+      <li><strong>Virtual Reality (VR)</strong> systems — immersive 3D environments for simulation</li>
+      <li><strong>Augmented Reality (AR)</strong> — overlays digital information on the real world</li>
+    </ul>
+    <h4 style="color:#90caf9; margin-top:12px;">Requirements:</h4>
+    <ul>
+      <li>Strong links to external knowledge bases</li>
+      <li>Specialized hardware and software</li>
+      <li>Graphics → Visualization, Modeling → Simulation</li>
+      <li>Document management and communications tools</li>
+      <li>User-friendly interface</li>
+    </ul>
+  </div>
+
+  <div class="card orange">
+    <span class="tag">Capital Model</span>
+    <h3>Model for Managing Knowledge</h3>
+    <h4 style="color:#90caf9;">Building Human Capital:</h4>
+    <p>Knowledge, skills, and innovativeness of employees; company values, culture, and philosophy.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">Building Structural Capital:</h4>
+    <p>The capabilities embedded in hardware, software, databases, organizational structure, patents, and trademarks that support employees as well as relationships with customers.</p>
+    <h4 style="color:#90caf9; margin-top:12px;">Building Customer Capital:</h4>
+    <p>The strength of a company's franchise with its customers, concerned with its relationships and networks of associates.</p>
+  </div>
+
+  <div class="card teal">
+    <span class="tag">Culture</span>
+    <h3>The Cultural Side of Knowledge Management</h3>
+    <ul>
+      <li>The success of implementing Knowledge Management is largely due to <strong>changes in organizational behavior</strong>, including changes resulting from the adoption of new technologies</li>
+      <li>KM implementation must place a strong emphasis on <strong>employee motivation</strong> to continuously share knowledge and collaborate</li>
+      <li>Sharing culture must be enforced, but unlimited sharing does not work — there need to be limits</li>
+      <li>People do not share easily; technology alone does not change culture</li>
+    </ul>
+  </div>
+</div>
+<!-- SECTION 8: Quiz -->
+<div id="quiz" class="section">
+  <h2>🎯 Interactive Quiz — 20 Questions</h2>
+  <p style="margin-bottom:20px;">Test your understanding of Managing Knowledge and Artificial Intelligence. Select the best answer for each question.</p>
+  
+  <div id="quiz-container"></div>
+  <button class="btn" id="submit-quiz" onclick="submitQuiz()">Submit Quiz</button>
+  <button class="btn" id="reset-quiz" onclick="resetQuiz()" style="display:none; margin-left:10px; background:#6a1b9a;">Reset Quiz</button>
+  <div id="quiz-score"><h3></h3><p></p></div>
+</div>
+<!-- SECTION 9: Essay -->
+<div id="essay" class="section">
+  <h2>✍️ Soal Essay — Case Study Based</h2>
+  <p style="margin-bottom:20px;">Jawab pertanyaan-pertanyaan berikut berdasarkan studi kasus yang diberikan. Tulis jawaban di area yang tersedia.</p>
+
+  <!-- Essay 1 -->
+  <div class="essay-box">
+    <h3>Studi Kasus 1 · Implementasi Knowledge Management di Perusahaan Konsultan</h3>
+    <p style="font-size:0.8rem; color:#64748b;">Bobot: 25 poin · Estimasi: 10–12 menit</p>
+    <div class="essay-case">
+      <p><strong>Kasus:</strong></p>
+      <p>PT Solusi Cerdas adalah perusahaan konsultan manajemen dengan 500 konsultan yang tersebar di 8 kota di Indonesia. Perusahaan menghadapi masalah serius: ketika seorang konsultan senior pensiun, pengetahuan dan pengalaman bertahun-tahun tentang klien dan industri tertentu ikut hilang. Selain itu, konsultan di kantor Jakarta sering mengerjakan proyek serupa dengan konsultan di Surabaya tanpa mengetahui bahwa solusi sudah pernah dikembangkan sebelumnya. Manajemen memutuskan untuk mengimplementasikan sistem knowledge management, namun menghadapi resistensi dari konsultan senior yang merasa pengetahuan mereka adalah "aset pribadi" yang membuat mereka tak tergantikan.</p>
+    </div>
+    <p style="margin-top:12px;"><strong>Pertanyaan:</strong> Berdasarkan konsep Knowledge Management Value Chain dan dimensi-dimensi pengetahuan, (1) identifikasi jenis pengetahuan apa yang hilang ketika konsultan senior pensiun (tacit vs explicit), (2) rancang strategi untuk mengatasi masalah duplikasi pekerjaan menggunakan komponen-komponen KM Value Chain, dan (3) usulkan pendekatan untuk mengatasi resistensi budaya dengan mempertimbangkan aspek kultural dari knowledge management.</p>
+    <textarea class="essay-textarea" placeholder="Tulis jawabanmu di sini... (otomatis tersimpan di browser)" oninput="saveEssay(this, 'essay1'); countWords(this, 'wc1')"></textarea>
+    <div class="essay-meta">
+      <button onclick="clearEssay(this.parentElement.previousElementSibling, 'essay1', 'wc1')">Bersihkan</button>
+      <span id="wc1">0 kata</span>
+    </div>
+    <button class="toggle-answer" onclick="toggleAnswer('ma1')">▶ Lihat Pembahasan / Kunci Jawaban Model</button>
+    <div class="model-answer" id="ma1">
+      <h4>Kunci Jawaban Model</h4>
+      <p><strong>(1) Jenis pengetahuan yang hilang:</strong></p>
+      <ul>
+        <li>Pengetahuan <em>tacit</em>: intuisi konsultan tentang cara menangani klien tertentu, pemahaman mendalam tentang dinamika industri, kemampuan negosiasi yang diperoleh dari pengalaman — semua ini sulit didokumentasikan</li>
+        <li>Pengetahuan <em>explicit</em>: laporan proyek, template proposal, metodologi yang sudah terdokumentasi — ini lebih mudah ditransfer namun sering tidak terorganisir</li>
+        <li>Knowledge bersifat "sticky" dan kontekstual — pengalaman konsultan senior melekat pada konteks hubungan klien tertentu</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>(2) Strategi menggunakan KM Value Chain:</strong></p>
+      <ul>
+        <li><em>Acquire:</em> Program mentoring terstruktur, exit interview mendalam, knowledge harvesting sessions sebelum pensiun</li>
+        <li><em>Store:</em> Implementasi enterprise content management system dengan knowledge database terpusat yang mengkategorikan solusi berdasarkan industri dan tipe masalah</li>
+        <li><em>Disseminate:</em> Portal internal dengan search engine, communities of practice lintas kantor, social business tools</li>
+        <li><em>Apply:</em> Decision support system yang merekomendasikan solusi serupa dari proyek sebelumnya</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>(3) Mengatasi resistensi budaya:</strong></p>
+      <ul>
+        <li>Berikan insentif (bonus, recognition) bagi yang aktif berbagi pengetahuan</li>
+        <li>Ubah KPI agar mencakup kontribusi knowledge sharing</li>
+        <li>Tunjukkan bahwa berbagi pengetahuan meningkatkan reputasi, bukan mengurangi nilai individu</li>
+        <li>Mulai dari komunitas kecil (communities of practice) sebelum skala enterprise</li>
+        <li>Dukungan top management sangat penting untuk mengubah budaya organisasi</li>
+      </ul>
+    </div>
+  </div>
+  <!-- Essay 2 -->
+  <div class="essay-box">
+    <h3>Studi Kasus 2 · Memilih Teknik AI untuk Layanan Keuangan</h3>
+    <p style="font-size:0.8rem; color:#64748b;">Bobot: 25 poin · Estimasi: 10–12 menit</p>
+    <div class="essay-case">
+      <p><strong>Kasus:</strong></p>
+      <p>Bank Digital Nusantara (BDN) memproses 2 juta transaksi per hari dan menghadapi tiga tantangan utama: (1) tingkat fraud yang meningkat 40% dalam setahun terakhir dengan pola yang terus berubah, (2) proses persetujuan kredit yang lambat karena masih bergantung pada analisis manual oleh 50 credit analyst, dan (3) keluhan nasabah yang menumpuk di call center dengan waktu tunggu rata-rata 15 menit. Tim IT mengusulkan penggunaan teknologi AI namun manajemen bingung memilih antara expert systems, machine learning/neural networks, dan intelligent agents untuk masing-masing masalah.</p>
+    </div>
+    <p style="margin-top:12px;"><strong>Pertanyaan:</strong> Untuk masing-masing dari tiga tantangan BDN, (1) rekomendasikan teknik AI yang paling tepat dan jelaskan alasannya berdasarkan karakteristik masing-masing teknik, (2) jelaskan bagaimana teknik tersebut bekerja secara spesifik dalam konteks perbankan, dan (3) identifikasi keterbatasan dari teknik yang Anda pilih serta bagaimana mengatasinya.</p>
+    <textarea class="essay-textarea" placeholder="Tulis jawabanmu di sini... (otomatis tersimpan di browser)" oninput="saveEssay(this, 'essay2'); countWords(this, 'wc2')"></textarea>
+    <div class="essay-meta">
+      <button onclick="clearEssay(this.parentElement.previousElementSibling, 'essay2', 'wc2')">Bersihkan</button>
+      <span id="wc2">0 kata</span>
+    </div>
+    <button class="toggle-answer" onclick="toggleAnswer('ma2')">▶ Lihat Pembahasan / Kunci Jawaban Model</button>
+    <div class="model-answer" id="ma2">
+      <h4>Kunci Jawaban Model</h4>
+      <p><strong>Tantangan 1 — Deteksi Fraud → Machine Learning / Neural Networks</strong></p>
+      <ul>
+        <li><em>Alasan:</em> Pola fraud terus berubah, sehingga expert systems dengan aturan statis tidak efektif. ML/neural networks dapat mengidentifikasi pola dalam jutaan transaksi tanpa pemrograman eksplisit dan beradaptasi dengan pola baru</li>
+        <li><em>Cara kerja:</em> Neural network dilatih dengan data transaksi historis (valid vs fraudulent) menggunakan supervised learning. Input: jumlah transaksi, lokasi, frekuensi, waktu. Hidden layer memproses pola. Output: valid/fraudulent</li>
+        <li><em>Keterbatasan:</em> Membutuhkan dataset besar; pola ephemeral bisa menghasilkan false positive. Solusi: kombinasikan dengan human review untuk kasus ambiguous</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>Tantangan 2 — Persetujuan Kredit → Expert Systems + Machine Learning</strong></p>
+      <ul>
+        <li><em>Alasan:</em> Proses kredit memiliki aturan yang jelas (IF income > X AND debt ratio < Y THEN approve). Expert system cocok untuk keputusan terstruktur ini</li>
+        <li><em>Cara kerja:</em> Knowledge base berisi aturan IF-THEN dari credit analyst senior. Inference engine mengevaluasi aplikasi berdasarkan income, car payments, mortgage, employment years</li>
+        <li><em>Keterbatasan:</em> Tidak bisa menangani kasus edge yang tidak tercakup aturan. Solusi: gunakan ML sebagai pelengkap untuk kasus non-standar</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>Tantangan 3 — Keluhan Nasabah → Intelligent Agents (Chatbots)</strong></p>
+      <ul>
+        <li><em>Alasan:</em> Chatbot dapat menangani pertanyaan rutin 24/7 tanpa waktu tunggu, menggunakan NLP untuk memahami bahasa natural nasabah</li>
+        <li><em>Cara kerja:</em> Intelligent agent bekerja di background, memahami input teks/suara nasabah, dan merespons berdasarkan knowledge base. Eskalasi ke manusia untuk kasus kompleks</li>
+        <li><em>Keterbatasan:</em> Tidak bisa menangani keluhan emosional atau kompleks. Solusi: hybrid approach — chatbot untuk tier 1, manusia untuk tier 2/3</li>
+      </ul>
+    </div>
+  </div>
+  <!-- Essay 3 -->
+  <div class="essay-box">
+    <h3>Studi Kasus 3 · Transformasi Knowledge Work di Perusahaan Manufaktur</h3>
+    <p style="font-size:0.8rem; color:#64748b;">Bobot: 25 poin · Estimasi: 10–12 menit</p>
+    <div class="essay-case">
+      <p><strong>Kasus:</strong></p>
+      <p>PT Mesin Presisi Indonesia (MPI) adalah produsen komponen otomotif yang mempekerjakan 200 insinyur desain produk. Saat ini, proses desain masih menggunakan software CAD versi lama dan komunikasi antar tim desain dilakukan via email. Perusahaan sering mengalami: (a) desain yang tidak kompatibel antar komponen karena kurangnya kolaborasi real-time, (b) waktu desain yang lama karena insinyur harus membuat prototipe fisik untuk setiap iterasi, dan (c) kesulitan melatih insinyur baru karena pengetahuan desain tersebar di ratusan file lokal di komputer masing-masing insinyur. Kompetitor sudah mengadopsi VR untuk simulasi dan AI untuk optimasi desain.</p>
+    </div>
+    <p style="margin-top:12px;"><strong>Pertanyaan:</strong> (1) Jelaskan bagaimana Knowledge Work Systems (KWS) dapat mengatasi ketiga masalah MPI — spesifikasikan teknologi yang tepat untuk masing-masing masalah, (2) rancang arsitektur sistem yang mengintegrasikan CAD modern, VR, dan AI (genetic algorithms) untuk proses desain, dan (3) jelaskan bagaimana enterprise content management system dapat menyelesaikan masalah pengetahuan yang tersebar, termasuk langkah-langkah implementasinya.</p>
+    <textarea class="essay-textarea" placeholder="Tulis jawabanmu di sini... (otomatis tersimpan di browser)" oninput="saveEssay(this, 'essay3'); countWords(this, 'wc3')"></textarea>
+    <div class="essay-meta">
+      <button onclick="clearEssay(this.parentElement.previousElementSibling, 'essay3', 'wc3')">Bersihkan</button>
+      <span id="wc3">0 kata</span>
+    </div>
+    <button class="toggle-answer" onclick="toggleAnswer('ma3')">▶ Lihat Pembahasan / Kunci Jawaban Model</button>
+    <div class="model-answer" id="ma3">
+      <h4>Kunci Jawaban Model</h4>
+      <p><strong>(1) KWS untuk mengatasi masalah MPI:</strong></p>
+      <ul>
+        <li><em>Masalah (a) — Inkompatibilitas desain:</em> Implementasi CAD modern berbasis cloud dengan fitur kolaborasi real-time. Semua insinyur bekerja pada model 3D yang sama secara simultan, sehingga konflik desain terdeteksi langsung</li>
+        <li><em>Masalah (b) — Prototipe fisik lambat:</em> Virtual Reality (VR) systems untuk simulasi digital. Insinyur dapat "masuk" ke dalam desain 3D, menguji ergonomi, dan mendeteksi masalah tanpa membuat prototipe fisik. Ini mempercepat iterasi dari minggu menjadi jam</li>
+        <li><em>Masalah (c) — Pengetahuan tersebar:</em> Enterprise Content Management System dengan unified repository yang mengkategorikan semua file desain, best practices, dan lessons learned</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>(2) Arsitektur sistem terintegrasi:</strong></p>
+      <ul>
+        <li>Layer 1 — Hardware: Knowledge workstations dengan GPU powerful untuk rendering 3D dan VR headsets</li>
+        <li>Layer 2 — Software: CAD modern (parametric modeling) → VR visualization → Genetic algorithm optimization engine</li>
+        <li>Layer 3 — Knowledge base: External knowledge base (standar industri, material properties) terhubung ke sistem internal</li>
+        <li>Genetic algorithms digunakan untuk mengoptimasi parameter desain (berat, kekuatan, biaya) dengan mengevaluasi ribuan kombinasi secara cepat</li>
+        <li>User interface yang intuitif menghubungkan semua komponen</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>(3) Implementasi ECM:</strong></p>
+      <ul>
+        <li>Langkah 1: Audit semua file desain yang tersebar di komputer lokal</li>
+        <li>Langkah 2: Buat taxonomy dan tagging system untuk klasifikasi (per produk, per klien, per material)</li>
+        <li>Langkah 3: Migrasi ke unified repository dengan version control</li>
+        <li>Langkah 4: Implementasi search engine internal dan portal akses</li>
+        <li>Langkah 5: Training dan change management — dorong budaya "save to repository, not to desktop"</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+// Navigation
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// Essay functions
+function saveEssay(el, key) {
+  localStorage.setItem('ch11_' + key, el.value);
+}
+function loadEssays() {
+  document.querySelectorAll('.essay-textarea').forEach((ta, i) => {
+    const key = 'essay' + (i + 1);
+    const saved = localStorage.getItem('ch11_' + key);
+    if (saved) { ta.value = saved; countWords(ta, 'wc' + (i + 1)); }
+  });
+}
+function clearEssay(ta, key, wcId) {
+  ta.value = '';
+  localStorage.removeItem('ch11_' + key);
+  document.getElementById(wcId).textContent = '0 kata';
+}
+function countWords(ta, wcId) {
+  const words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+  document.getElementById(wcId).textContent = words + ' kata';
+}
+function toggleAnswer(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+// Quiz Data
+const quizData = [
+  {
+    q: "1. Which of the following best describes knowledge management?",
+    options: [
+      "A. A database system for storing employee records and organizational charts",
+      "B. The set of business processes developed in an organization to create, store, transfer, and apply knowledge",
+      "C. A software application used exclusively for document version control",
+      "D. The IT department's responsibility for maintaining server infrastructure"
+    ],
+    correct: 1,
+    explanation: "Knowledge management refers to the set of business processes developed in an organization to create, store, transfer, and apply knowledge."
+  },
+  {
+    q: "2. What distinguishes knowledge from physical assets in terms of economic behavior?",
+    options: [
+      "A. Knowledge depreciates faster than physical assets over time",
+      "B. Knowledge follows the same diminishing returns as physical assets do",
+      "C. Knowledge experiences network effects — its value increases as more people share it",
+      "D. Knowledge has a fixed market value that does not change regardless of context"
+    ],
+    correct: 2,
+    explanation: "Knowledge is not subject to the law of diminishing returns as are physical assets but instead experiences network effects because its value increases as more people share it."
+  },
+  {
+    q: "3. A senior engineer at a manufacturing firm intuitively knows how to troubleshoot a complex machine but cannot articulate the exact steps. This is an example of:",
+    options: [
+      "A. Explicit knowledge documented in operational manuals",
+      "B. Structured knowledge stored in the enterprise database",
+      "C. Tacit knowledge that resides in the individual's experience",
+      "D. Codified knowledge available through the company portal"
+    ],
+    correct: 2,
+    explanation: "Tacit knowledge is knowledge that resides in the minds of individuals and is difficult to articulate. It involves know-how, craft, and skill gained through experience."
+  },
+  {
+    q: "4. In the Knowledge Management Value Chain, which activity involves using portals, search engines, and collaboration tools?",
+    options: [
+      "A. Acquire",
+      "B. Store",
+      "C. Disseminate",
+      "D. Apply"
+    ],
+    correct: 2,
+    explanation: "The Disseminate activity in the KM Value Chain involves portals, search engines, collaboration and social business tools to spread knowledge across the organization."
+  },
+  {
+    q: "5. Which type of knowledge management system uses CAD and virtual reality as primary tools?",
+    options: [
+      "A. Enterprise-wide knowledge management systems for content distribution",
+      "B. Knowledge work systems for scientists and engineers to create new knowledge",
+      "C. Intelligent techniques for pattern discovery in large datasets",
+      "D. Learning management systems for employee training delivery"
+    ],
+    correct: 1,
+    explanation: "Knowledge Work Systems are specialized workstations and systems that enable scientists, engineers, and other knowledge workers to create and discover new knowledge. Examples include CAD and VR systems."
+  },
+  {
+    q: "6. How does an expert system's inference engine function?",
+    options: [
+      "A. It uses neural networks to learn patterns from historical data automatically",
+      "B. It searches through rules and fires those triggered by facts the user enters",
+      "C. It generates random solutions and selects the fittest through evolution",
+      "D. It processes natural language queries and returns web search results"
+    ],
+    correct: 1,
+    explanation: "The inference engine works by searching through the rules and firing those rules that are triggered by facts the user gathers and enters."
+  },
+  {
+    q: "7. A company wants to automate credit approval decisions using clearly defined rules from experienced analysts. Which AI technique is most appropriate?",
+    options: [
+      "A. Genetic algorithms that evolve optimal credit scoring formulas",
+      "B. Unsupervised machine learning to cluster applicant profiles",
+      "C. Expert systems that encode analyst knowledge as IF-THEN rules",
+      "D. Computer vision systems to verify applicant identity documents"
+    ],
+    correct: 2,
+    explanation: "Expert systems capture the knowledge of individual experts and represent that knowledge as sets of IF-THEN rules. They have been used in applications for making decisions about granting credit."
+  },
+  {
+    q: "8. What is the fundamental difference between machine learning and expert systems?",
+    options: [
+      "A. Machine learning requires human experts to write rules; expert systems learn from data automatically",
+      "B. Expert systems use statistical inference on large datasets; machine learning uses predefined rules",
+      "C. Machine learning finds patterns in large datasets without expert-written rules; expert systems encode human expertise as rules",
+      "D. There is no fundamental difference — both approaches produce identical results"
+    ],
+    correct: 2,
+    explanation: "In machine learning there are no experts, and there is no effort to write computer code for rules. Instead, ML begins with very large data sets and automatically finds patterns by making statistical inferences."
+  },
+  {
+    q: "9. In supervised learning, what role do humans play in the training process?",
+    options: [
+      "A. Humans provide specific examples of desired inputs and outputs identified in advance",
+      "B. Humans only observe the system without providing any labeled data",
+      "C. Humans write the complete algorithm that the system executes step by step",
+      "D. Humans are not involved at all — the system is fully autonomous"
+    ],
+    correct: 0,
+    explanation: "Supervised learning is when the system is 'trained' by providing specific examples of desired inputs and outputs identified by humans in advance."
+  },
+  {
+    q: "10. Researchers collected 10 million YouTube photos and built a system that detected human faces without any labeled training data. This is an example of:",
+    options: [
+      "A. Supervised learning with pre-labeled facial recognition data",
+      "B. Expert system rules for identifying facial features",
+      "C. Unsupervised learning where the system finds patterns independently",
+      "D. Genetic algorithm optimization of image parameters"
+    ],
+    correct: 2,
+    explanation: "In unsupervised learning, humans do not feed the system examples. The system processes the database and reports whatever patterns it finds. The YouTube face detection example demonstrates this."
+  },
+  {
+    q: "11. Which limitation applies to BOTH expert systems and machine learning?",
+    options: [
+      "A. Both require extremely large datasets to function properly",
+      "B. Both struggle to explain how they arrived at a particular solution",
+      "C. Both are limited to binary classification problems only",
+      "D. Both cannot process real-time data from any source"
+    ],
+    correct: 1,
+    explanation: "Expert systems have the limitation that experts can't explain how they make decisions, and machine learning systems cannot explain how they arrived at a particular solution. Both share this 'black box' problem."
+  },
+  {
+    q: "12. What is the primary structure of a neural network?",
+    options: [
+      "A. A sequential list of IF-THEN rules organized by priority",
+      "B. Interconnected units called neurons that transfer data between each other",
+      "C. A tree structure of binary decision nodes with leaf outcomes",
+      "D. A relational database with tables linked by foreign keys"
+    ],
+    correct: 1,
+    explanation: "A neural network is composed of interconnected units called neurons. Each neuron can take data from other neurons, and transfer data to other neurons in the system."
+  },
+  {
+    q: "13. How do genetic algorithms find optimal solutions?",
+    options: [
+      "A. By interviewing domain experts and encoding their knowledge as rules",
+      "B. By training on millions of labeled examples using backpropagation",
+      "C. By searching randomly generated solutions, discarding the worst, and evolving better ones",
+      "D. By analyzing natural language descriptions of the problem space"
+    ],
+    correct: 2,
+    explanation: "Genetic algorithms work by searching a population of randomly generated strings of binary digits. As solutions alter and combine, the worst ones are discarded and the better ones survive to produce even better solutions."
+  },
+  {
+    q: "14. A logistics company needs to optimize delivery routes across 500 cities with constantly changing traffic conditions and fuel costs. Which AI technique is best suited?",
+    options: [
+      "A. Expert systems with static routing rules from experienced dispatchers",
+      "B. Natural language processing to interpret driver feedback on routes",
+      "C. Genetic algorithms that evaluate many route alternatives quickly for dynamic, complex problems",
+      "D. Computer vision systems to monitor road conditions via cameras"
+    ],
+    correct: 2,
+    explanation: "Genetic algorithms are used to solve problems that are very dynamic and complex, involving hundreds or thousands of variables or formulas. They expedite the solution because they can evaluate many solution alternatives quickly."
+  },
+  {
+    q: "15. What does Natural Language Processing (NLP) enable computers to do?",
+    options: [
+      "A. Translate binary code into assembly language for hardware execution",
+      "B. Understand and analyze language that humans instinctively use",
+      "C. Generate random text strings for encryption and security purposes",
+      "D. Convert programming languages from one syntax to another automatically"
+    ],
+    correct: 1,
+    explanation: "Natural language processing (NLP) makes it possible for a computer to understand and analyze natural language — language that human beings instinctively use, not language specially formatted to be understood by computers."
+  },
+  {
+    q: "16. Which statement accurately describes intelligent agents?",
+    options: [
+      "A. They require constant human supervision and cannot operate autonomously",
+      "B. They are hardware devices installed in server rooms for network monitoring",
+      "C. They are software programs that work in the background without direct human intervention to carry out specific tasks",
+      "D. They are physical robots deployed in manufacturing assembly lines"
+    ],
+    correct: 2,
+    explanation: "Intelligent agents are software programs that work in the background without direct human intervention to carry out specific tasks for an individual user, business process, or software application."
+  },
+  {
+    q: "17. What is the primary function of an Enterprise Content Management (ECM) system?",
+    options: [
+      "A. Managing payroll calculations and employee benefit distributions",
+      "B. Classifying, organizing, and managing structured and semistructured knowledge throughout the enterprise",
+      "C. Providing real-time stock market data to financial analysts",
+      "D. Automating manufacturing processes on the factory floor"
+    ],
+    correct: 1,
+    explanation: "Enterprise content management (ECM) systems help organizations manage both types of information — structured knowledge and semistructured/unstructured information — making it available throughout the enterprise."
+  },
+  {
+    q: "18. A Learning Management System (LMS) provides tools for which combination of functions?",
+    options: [
+      "A. Design, manufacturing, quality control, and shipping logistics",
+      "B. Management, delivery, tracking, and assessment of employee learning",
+      "C. Hiring, onboarding, performance review, and termination processes",
+      "D. Budgeting, forecasting, auditing, and financial reporting activities"
+    ],
+    correct: 1,
+    explanation: "A LMS provides tools for the management, delivery, tracking, and assessment of various types of employee learning and training."
+  },
+  {
+    q: "19. What does 'deep learning' add to traditional neural networks?",
+    options: [
+      "A. It reduces the network to a single layer for faster processing speed",
+      "B. It eliminates the need for any training data by using pure logic",
+      "C. It uses many layers of transformation to produce target outputs hierarchically",
+      "D. It replaces neurons with expert rules for better interpretability"
+    ],
+    correct: 2,
+    explanation: "'Deep learning' neural networks are more complex, with many layers of transformation of the input data to produce a target output. They work in a hierarchical fashion to detect patterns."
+  },
+  {
+    q: "20. Why is organizational culture considered critical to the success of knowledge management implementation?",
+    options: [
+      "A. Because technology alone automatically changes how people share information",
+      "B. Because KM success depends on changes in organizational behavior and employee motivation to share knowledge",
+      "C. Because cultural events help employees memorize company procedures more effectively",
+      "D. Because organizational culture determines which hardware to purchase for KM systems"
+    ],
+    correct: 1,
+    explanation: "The success of implementing Knowledge Management is largely due to changes in organizational behavior. KM implementation must place a strong emphasis on employee motivation to continuously share knowledge and collaborate."
+  }
+];
+// Build Quiz
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  quizData.forEach((item, i) => {
+    let optionsHtml = item.options.map((opt, j) =>
+      `<label class="quiz-option" data-q="${i}" data-opt="${j}" onclick="selectOption(this, ${i}, ${j})">${opt}</label>`
+    ).join('');
+    container.innerHTML += `
+      <div class="quiz-question" id="qq-${i}">
+        <p>${item.q}</p>
+        ${optionsHtml}
+        <div class="quiz-feedback" id="fb-${i}"></div>
+      </div>`;
+  });
+}
+
+let userAnswers = new Array(quizData.length).fill(-1);
+
+function selectOption(el, qIndex, optIndex) {
+  if (document.getElementById('submit-quiz').disabled) return;
+  const options = document.querySelectorAll(`[data-q="${qIndex}"]`);
+  options.forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  userAnswers[qIndex] = optIndex;
+}
+
+function submitQuiz() {
+  let score = 0;
+  quizData.forEach((item, i) => {
+    const options = document.querySelectorAll(`[data-q="${i}"]`);
+    const fb = document.getElementById(`fb-${i}`);
+    options.forEach(o => {
+      o.style.pointerEvents = 'none';
+      const optIdx = parseInt(o.dataset.opt);
+      if (optIdx === item.correct) o.classList.add('correct');
+      if (optIdx === userAnswers[i] && userAnswers[i] !== item.correct) o.classList.add('wrong');
+    });
+    if (userAnswers[i] === item.correct) {
+      score++;
+      fb.className = 'quiz-feedback show correct';
+      fb.textContent = '✓ Correct! ' + item.explanation;
+    } else {
+      fb.className = 'quiz-feedback show wrong';
+      fb.textContent = '✗ Incorrect. ' + item.explanation;
+    }
+  });
+  const scoreDiv = document.getElementById('quiz-score');
+  scoreDiv.style.display = 'block';
+  scoreDiv.querySelector('h3').textContent = `Score: ${score} / ${quizData.length}`;
+  const pct = Math.round((score / quizData.length) * 100);
+  let msg = pct >= 80 ? '🎉 Excellent!' : pct >= 60 ? '👍 Good job, review the missed topics.' : '📚 Keep studying! Review the material above.';
+  scoreDiv.querySelector('p').textContent = `${pct}% — ${msg}`;
+  document.getElementById('submit-quiz').disabled = true;
+  document.getElementById('reset-quiz').style.display = 'inline-block';
+}
+
+function resetQuiz() {
+  userAnswers = new Array(quizData.length).fill(-1);
+  document.getElementById('submit-quiz').disabled = false;
+  document.getElementById('reset-quiz').style.display = 'none';
+  document.getElementById('quiz-score').style.display = 'none';
+  buildQuiz();
+}
+
+// Initialize
+buildQuiz();
+loadEssays();
+</script>
+</body>
+</html>

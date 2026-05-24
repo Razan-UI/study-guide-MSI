@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Belajar Mandiri - Manajemen Sistem Informasi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #22d3ee;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .module-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), transparent);
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: var(--accent-color);
+        }
+
+        .module-card.topic-9 {
+            --accent-color: #f59e0b;
+        }
+
+        .module-card.topic-10 {
+            --accent-color: #10b981;
+        }
+
+        .module-card.topic-11 {
+            --accent-color: #8b5cf6;
+        }
+
+        .module-card.topic-12 {
+            --accent-color: #3b82f6;
+        }
+
+        .module-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .module-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .module-title {
+            font-size: 1.5rem;
+            color: #f1f5f9;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .module-description {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .module-stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .stat-icon {
+            font-size: 1.1rem;
+        }
+
+        .btn-start {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--accent-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-start:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(148, 163, 184, 0.2);
+            color: #64748b;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-icon">📚</div>
+            <h1>
+                <span>Modul Belajar Mandiri</span>
+            </h1>
+            <p class="subtitle">
+                Koleksi web statis untuk belajar topik lanjutan Manajemen Sistem Informasi. 
+                Setiap modul berisi materi terstruktur, quiz interaktif, dan latihan studi kasus.
+            </p>
+        </header>
+
+        <div class="modules-grid">
+            <!-- Module 9 -->
+            <div class="module-card topic-9">
+                <span class="module-icon">🔐</span>
+                <div class="module-label">Modul 7 · Topic 9</div>
+                <h2 class="module-title">Securing Information Systems</h2>
+                <p class="module-description">
+                    Memahami kerentanan sistem, ancaman malware, framework keamanan organisasi, 
+                    tools & teknologi keamanan, serta disaster recovery dan business continuity planning.
+                </p>
+                <div class="module-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">📖</span>
+                        <span>6 Bab Materi</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🎯</span>
+                        <span>20 Quiz</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🔥</span>
+                        <span>4 Essay Studi Kasus</span>
+                    </div>
+                </div>
+                <a href="StudyGuide Topic 9.html" class="btn-start">
+                    Mulai Belajar →
+                </a>
+            </div>
+
+            <!-- Module 10 -->
+            <div class="module-card topic-10">
+                <span class="module-icon">🏢</span>
+                <div class="module-label">Modul 8 · Topic 10</div>
+                <h2 class="module-title">Enterprise Applications & E-commerce</h2>
+                <p class="module-description">
+                    Mengelola enterprise systems (ERP), supply chain management, CRM systems, 
+                    e-commerce fundamentals, business models, dan B2B/mobile/social commerce.
+                </p>
+                <div class="module-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">📖</span>
+                        <span>7 Bab Materi</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🎯</span>
+                        <span>20 Quiz</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🔥</span>
+                        <span>4 Essay Studi Kasus</span>
+                    </div>
+                </div>
+                <a href="StudyGuide Topic 10.html" class="btn-start">
+                    Mulai Belajar →
+                </a>
+            </div>
+
+            <!-- Module 11 -->
+            <div class="module-card topic-11">
+                <span class="module-icon">🧠</span>
+                <div class="module-label">Chapter 11 · Topic 11</div>
+                <h2 class="module-title">Managing Knowledge & Artificial Intelligence</h2>
+                <p class="module-description">
+                    Eksplorasi knowledge management, dimensi pengetahuan, KM value chain, 
+                    teknik AI (machine learning, neural networks, expert systems), dan knowledge work systems.
+                </p>
+                <div class="module-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">📖</span>
+                        <span>7 Bab Materi</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🎯</span>
+                        <span>20 Quiz</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">✍️</span>
+                        <span>3 Essay Studi Kasus</span>
+                    </div>
+                </div>
+                <a href="StudyGuide Topic 11.html" class="btn-start">
+                    Mulai Belajar →
+                </a>
+            </div>
+
+            <!-- Module 12 -->
+            <div class="module-card topic-12">
+                <span class="module-icon">📊</span>
+                <div class="module-label">Chapter 12 · Topic 12</div>
+                <h2 class="module-title">Enhancing Decision Making</h2>
+                <p class="module-description">
+                    Memahami tipe keputusan, decision-making process, business intelligence & analytics, 
+                    predictive analytics, dan decision support platforms (MIS, DSS, ESS).
+                </p>
+                <div class="module-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">📖</span>
+                        <span>6 Bab Materi</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🎯</span>
+                        <span>20 Quiz</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">✍️</span>
+                        <span>3 Essay Studi Kasus</span>
+                    </div>
+                </div>
+                <a href="StudyGuide Topic 12.html" class="btn-start">
+                    Mulai Belajar →
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            <p>Manajemen Sistem Informasi CSIM603182 · Universitas Indonesia</p>
+        </footer>
+    </div>
+</body>
+</html>

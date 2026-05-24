@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Enterprise Applications & E-commerce – Study Guide</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; }
+    header { background: #1a237e; padding: 24px 40px; }
+    header h1 { font-size: 1.8rem; color: #fff; display: flex; align-items: center; gap: 10px; }
+    header p { color: #90caf9; font-size: 0.9rem; margin-top: 4px; }
+    nav { background: #1565c0; display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 40px; }
+    nav button { background: transparent; border: none; color: #bbdefb; padding: 8px 14px; cursor: pointer; border-radius: 6px; font-size: 0.85rem; transition: background 0.2s; }
+    nav button:hover, nav button.active { background: #0d47a1; color: #fff; }
+    .section { display: none; padding: 32px 40px; max-width: 960px; margin: 0 auto; }
+    .section.active { display: block; }
+    h2 { color: #64b5f6; font-size: 1.4rem; margin-bottom: 16px; border-bottom: 2px solid #1565c0; padding-bottom: 8px; }
+    h3 { color: #90caf9; font-size: 1.1rem; margin: 20px 0 8px; }
+    p, li { line-height: 1.7; color: #cbd5e1; font-size: 0.95rem; }
+    ul, ol { padding-left: 20px; margin-bottom: 12px; }
+    .card { background: #1e293b; border-left: 4px solid #1565c0; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+    .card.green { border-left-color: #2e7d32; }
+    .card.orange { border-left-color: #e65100; }
+    .card.purple { border-left-color: #6a1b9a; }
+    .card.teal { border-left-color: #00695c; }
+    .tag { display: inline-block; background: #0d47a1; color: #90caf9; font-size: 0.75rem; padding: 2px 8px; border-radius: 12px; margin-bottom: 6px; }
+    strong { color: #e2e8f0; }
+    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+    .pillar { background: #1e293b; border-radius: 8px; padding: 14px; text-align: center; border-top: 3px solid #1565c0; }
+    .pillar h4 { color: #64b5f6; margin-bottom: 6px; font-size: 0.95rem; }
+    .pillar p { font-size: 0.82rem; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th { background: #1565c0; color: #fff; padding: 10px; text-align: left; font-size: 0.9rem; }
+    td { padding: 10px; font-size: 0.88rem; border-bottom: 1px solid #334155; }
+    tr:nth-child(even) { background: #1e293b; }
+    tr:nth-child(odd) { background: #0f172a; }
+    /* Quiz Styles */
+    .quiz-question { background: #1e293b; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    .quiz-question p { color: #e2e8f0; font-weight: 600; margin-bottom: 12px; }
+    .quiz-option { display: block; padding: 10px 14px; margin: 6px 0; border-radius: 6px; cursor: pointer; background: #0f172a; border: 1px solid #334155; transition: all 0.2s; }
+    .quiz-option:hover { border-color: #1565c0; background: #1a2744; }
+    .quiz-option.selected { border-color: #42a5f5; background: #1a2744; }
+    .quiz-option.correct { border-color: #2e7d32; background: #1b3a1b; color: #81c784; }
+    .quiz-option.wrong { border-color: #c62828; background: #3a1b1b; color: #ef9a9a; }
+    .quiz-feedback { margin-top: 8px; font-size: 0.85rem; padding: 8px 12px; border-radius: 6px; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct { background: #1b3a1b; color: #81c784; }
+    .quiz-feedback.wrong { background: #3a1b1b; color: #ef9a9a; }
+    #quiz-score { background: #1e293b; padding: 20px; border-radius: 8px; text-align: center; margin-top: 20px; display: none; }
+    #quiz-score h3 { color: #64b5f6; font-size: 1.3rem; }
+    .btn { background: #1565c0; color: #fff; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; margin-top: 16px; }
+    .btn:hover { background: #0d47a1; }
+    .btn:disabled { background: #334155; cursor: not-allowed; }
+    .essay-box { background: #1e293b; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    .essay-box h3 { color: #64b5f6; margin-bottom: 10px; }
+    .essay-box p { font-size: 0.9rem; }
+    .essay-tips { background: #1a2744; border-left: 3px solid #42a5f5; padding: 12px 16px; border-radius: 4px; margin-top: 12px; }
+    .essay-tips li { font-size: 0.85rem; }
+    .flow-step { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+    .flow-num { background: #1565c0; color: #fff; min-width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+    .flow-text { flex: 1; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>🏢 Enterprise Applications and E-commerce</h1>
+  <p>Modul 8 · Manajemen Sistem Informasi CSIM603182 · Universitas Indonesia</p>
+</header>
+<nav>
+  <button class="active" onclick="showSection('enterprise')">1. Enterprise Systems</button>
+  <button onclick="showSection('scm')">2. Supply Chain Management</button>
+  <button onclick="showSection('crm')">3. CRM Systems</button>
+  <button onclick="showSection('challenges')">4. Challenges & Next-Gen</button>
+  <button onclick="showSection('ecommerce')">5. E-commerce Fundamentals</button>
+  <button onclick="showSection('models')">6. Business & Revenue Models</button>
+  <button onclick="showSection('b2b')">7. B2B, Mobile & Social</button>
+  <button onclick="showSection('quiz')">🎯 Quiz</button>
+  <button onclick="showSection('essay')">🔥 Soal Essay</button>
+</nav>
+
+<!-- SECTION 1: Enterprise Systems -->
+<div id="enterprise" class="section active">
+  <h2>1. Enterprise Systems (ERP)</h2>
+
+  <div class="card">
+    <span class="tag">Core Concept</span>
+    <h3>What Are Enterprise Systems?</h3>
+    <p>Enterprise systems feature a <strong>set of integrated software modules</strong> and a <strong>central database</strong> by which business processes and functional areas throughout the enterprise can share data. They are also known as Enterprise Resource Planning (ERP) systems.</p>
+  </div>
+
+  <h3>How Enterprise Systems Work</h3>
+  <p>Enterprise systems collect data from various functional areas and store them in a single centralized database. This allows information to flow seamlessly across departments:</p>
+
+  <div class="pillars">
+    <div class="pillar"><h4>Finance & Accounting</h4><p>Cash on hand, accounts receivable, customer credit, revenue</p></div>
+    <div class="pillar"><h4>Sales & Marketing</h4><p>Orders, sales forecasts, return requests, price changes</p></div>
+    <div class="pillar"><h4>Manufacturing & Production</h4><p>Materials, production schedules, shipment dates, capacity</p></div>
+    <div class="pillar"><h4>Human Resources</h4><p>Hours worked, labor cost, job skills</p></div>
+  </div>
+
+  <h3>Enterprise Software</h3>
+  <div class="card green">
+    <p>Enterprise software is built around <strong>thousands of predefined business processes that reflect best practices</strong>. These processes span four major areas:</p>
+    <ul style="margin-top:8px;">
+      <li><strong>Financial and accounting processes:</strong> general ledger, accounts payable/receivable, fixed assets, cash management, forecasting, tax accounting, credit management, financial reporting</li>
+      <li><strong>Human resources processes:</strong> personnel administration, time accounting, payroll, benefits, applicant tracking, workforce planning, performance management</li>
+      <li><strong>Manufacturing and production processes:</strong> procurement, inventory management, purchasing, shipping, production planning/scheduling, quality control, distribution</li>
+      <li><strong>Sales and marketing processes:</strong> order processing, quotes, contracts, product configuration, pricing, billing, credit checking, sales planning</li>
+    </ul>
+  </div>
+
+  <h3>Business Value of Enterprise Systems</h3>
+  <div class="card orange">
+    <ul>
+      <li><strong>Enforce standard practices and data</strong> — Large companies with many operating units in different locations use enterprise systems so that everyone does business the same way worldwide</li>
+      <li><strong>Respond rapidly to customer requests</strong> — Enterprise systems help firms respond quickly to customer requests for information or products</li>
+      <li><strong>Improve management decision making</strong> — Enterprise systems provide much valuable information for improving management decision making</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 2: Supply Chain Management -->
+<div id="scm" class="section">
+  <h2>2. Supply Chain Management (SCM)</h2>
+
+  <div class="card">
+    <span class="tag">Definition</span>
+    <h3>What Is a Supply Chain?</h3>
+    <p>A firm's <strong>supply chain</strong> is a network of organizations and business processes for procuring raw materials, transforming these materials into intermediate and finished products, and distributing the finished products to customers.</p>
+  </div>
+
+  <h3>Supply Chain Structure</h3>
+  <div class="card green">
+    <ul>
+      <li><strong>Upstream portion:</strong> Includes the company's suppliers, the suppliers' suppliers, and the processes for managing relationships with them</li>
+      <li><strong>Internal supply chain:</strong> Processes for transforming materials, components, and services into finished products and for managing materials and inventory</li>
+      <li><strong>Downstream portion:</strong> Consists of the organizations and processes for distributing and delivering products to the final customers</li>
+    </ul>
+  </div>
+
+  <h3>Key SCM Concepts</h3>
+  <div class="card purple">
+    <h3>Just-in-Time Strategy</h3>
+    <p>If a manufacturer had perfect information about exactly how many units customers wanted, when they wanted them, and when they could be produced, it would be possible to implement a highly efficient <strong>just-in-time strategy</strong>. The <strong>safety stock</strong> acts as a buffer for the lack of flexibility in the supply chain.</p>
+  </div>
+
+  <div class="card orange">
+    <h3>The Bullwhip Effect</h3>
+    <p>A recurring problem in supply chain management where <strong>information about the demand for a product gets distorted as it passes from one entity to the next</strong> across the supply chain. Minor fluctuations in retail sales can create excess inventory for distributors, manufacturers, and suppliers.</p>
+  </div>
+
+  <h3>Supply Chain Management Software</h3>
+  <div class="card teal">
+    <h3>Supply Chain Planning Systems</h3>
+    <p>Enable the firm to model its existing supply chain, generate <strong>demand forecasts</strong> for products, and develop optimal sourcing and manufacturing plans.</p>
+    <ul style="margin-top:8px;">
+      <li><strong>Demand planning:</strong> Determines how much product a business needs to make to satisfy all its customers' demands</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Supply Chain Execution Systems</h3>
+    <p>Manage the <strong>flow of products through distribution centers and warehouses</strong> to ensure that products are delivered to the right locations in the most efficient manner.</p>
+  </div>
+
+  <h3>Push vs. Pull Supply Chain Models</h3>
+  <table>
+    <tr><th>Aspect</th><th>Push-Based Model</th><th>Pull-Based Model</th></tr>
+    <tr><td>Trigger</td><td>Forecasts/best guesses of demand</td><td>Actual customer orders or purchases</td></tr>
+    <tr><td>Production</td><td>Based on forecasts</td><td>Produce to order</td></tr>
+    <tr><td>Inventory</td><td>Stock based on forecasts</td><td>Automatically replenish</td></tr>
+    <tr><td>Also known as</td><td>Traditional model</td><td>Demand-driven / build-to-order</td></tr>
+    <tr><td>Slogan</td><td>"Sell what we make"</td><td>"Make what we sell"</td></tr>
+  </table>
+
+  <h3>Sequential vs. Concurrent Supply Chains</h3>
+  <div class="card green">
+    <ul>
+      <li><strong>Sequential supply chains:</strong> Information and materials flow sequentially from company to company (linear)</li>
+      <li><strong>Concurrent supply chains:</strong> Information flows in many directions simultaneously among members of a supply chain network (Internet-driven, like a digital logistics nervous system)</li>
+    </ul>
+  </div>
+
+  <h3>Global Supply Chain Issues</h3>
+  <div class="card orange">
+    <ul>
+      <li>Performance standards may vary from region to region or nation to nation</li>
+      <li>Supply chain management may need to reflect foreign government regulations and cultural differences</li>
+      <li>The Internet helps companies manage global supply chains including sourcing, transportation, communications, and international finance</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 3: CRM -->
+<div id="crm" class="section">
+  <h2>3. Customer Relationship Management (CRM)</h2>
+
+  <div class="card">
+    <span class="tag">Definition</span>
+    <h3>What Is CRM?</h3>
+    <p><strong>Customer Relationship Management (CRM)</strong> systems capture and integrate customer data from all over the organization, consolidate the data, analyze the data, and then distribute the results to various systems and customer touch points across the enterprise.</p>
+  </div>
+
+  <div class="card green">
+    <span class="tag">Key Term</span>
+    <h3>Touch Point (Contact Point)</h3>
+    <p>A method of interaction with the customer, such as telephone, email, customer service desk, conventional mail, Facebook, Twitter, website, wireless device, or retail store.</p>
+  </div>
+
+  <h3>CRM Software Modules</h3>
+  <div class="card purple">
+    <ul>
+      <li><strong>Partner Relationship Management (PRM):</strong> Manages relationships with selling partners (resellers, distributors)</li>
+      <li><strong>Employee Relationship Management (ERM):</strong> Manages employee-related processes</li>
+      <li><strong>Sales Force Automation (SFA):</strong> Helps sales staff increase productivity by focusing efforts on the most profitable customers</li>
+      <li><strong>Customer Service modules:</strong> Provide information and tools to increase efficiency of call centers, help desks, and customer support staff</li>
+      <li><strong>Marketing modules:</strong> Support direct-marketing campaigns — capturing prospect data, qualifying leads, scheduling and tracking mailings/email</li>
+    </ul>
+  </div>
+
+  <h3>CRM Software Capabilities (Three Pillars)</h3>
+  <div class="pillars">
+    <div class="pillar"><h4>Sales</h4><p>Account Management, Lead Management, Order Management, Sales Planning, Field Sales, Sales Analytics</p></div>
+    <div class="pillar"><h4>Marketing</h4><p>Campaign Management, Channel Promotions, Events Management, Market Planning, Marketing Operations, Marketing Analytics</p></div>
+    <div class="pillar"><h4>Service</h4><p>Service Delivery, Customer Satisfaction, Returns Management, Service Planning, Call Center & Help Desk, Service Analytics</p></div>
+  </div>
+
+  <h3>Operational vs. Analytical CRM</h3>
+  <div class="card teal">
+    <h3>Operational CRM</h3>
+    <p>Includes <strong>customer-facing applications</strong> such as tools for sales force automation, call center and customer service support, and marketing automation. These are the day-to-day interactions with customers.</p>
+  </div>
+
+  <div class="card orange">
+    <h3>Analytical CRM</h3>
+    <p>Includes applications that <strong>analyze customer data</strong> generated by operational CRM to provide information for improving business performance. Uses a customer data warehouse or analytic platform with tools like OLAP and data mining.</p>
+    <p style="margin-top:8px;"><strong>Outputs:</strong> Profitable customers, market segments, customer profiles, churn rates</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">Key Metric</span>
+    <h3>Customer Lifetime Value (CLTV)</h3>
+    <p>Based on the relationship between the <strong>revenue produced by a specific customer</strong>, the <strong>expenses incurred in acquiring and servicing</strong> that customer, and the <strong>expected life of the relationship</strong> between the customer and the company.</p>
+  </div>
+
+  <h3>Business Value of CRM Systems</h3>
+  <div class="card green">
+    <ul>
+      <li><strong>Increased customer satisfaction</strong></li>
+      <li><strong>Reduced direct-marketing costs</strong> and more effective marketing</li>
+      <li><strong>Lower costs for customer acquisition and retention</strong></li>
+      <li><strong>Increased sales revenue</strong> by identifying the most profitable customers and segments for focused marketing and cross-selling</li>
+      <li><strong>Reduced customer churn</strong> as sales, service, and marketing respond better to customer needs</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 4: Challenges & Next-Gen -->
+<div id="challenges" class="section">
+  <h2>4. Enterprise Application Challenges & Next-Generation</h2>
+
+  <h3>Challenges of Enterprise Applications</h3>
+  <div class="card orange">
+    <ul>
+      <li><strong>Very expensive to purchase and implement</strong> — complex pieces of software</li>
+      <li><strong>Fundamental changes in business operations</strong> — not just technological changes but changes to business processes, new job functions and responsibilities</li>
+      <li><strong>Multiple organizations must share</strong> — SCM systems require multiple organizations to share information and business processes</li>
+      <li><strong>Switching costs</strong> — once implemented, enterprise applications create dependency</li>
+      <li><strong>Organization-wide definitions of data</strong> — enterprise applications require standardized data definitions across the entire organization</li>
+    </ul>
+  </div>
+
+  <h3>Next-Generation Enterprise Applications</h3>
+  <div class="card green">
+    <ul>
+      <li>Major vendors have created <strong>enterprise solutions, enterprise suites, or e-business suites</strong></li>
+      <li><strong>Cloud solutions</strong> — SAP S/4HANA Cloud, Microsoft Dynamics 365</li>
+      <li><strong>Mobile platforms</strong> — more functionality available on mobile devices</li>
+      <li><strong>Social CRM</strong> — businesses engage with customers by analyzing sentiments about products and services; SAP, Salesforce.com, and Oracle CRM now monitor, track, and analyze social media activity</li>
+      <li><strong>Business intelligence features</strong> — help managers obtain meaningful information from massive data, including data from the Internet of Things (IoT)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 5: E-commerce Fundamentals -->
+<div id="ecommerce" class="section">
+  <h2>5. E-commerce: Digital Markets, Digital Goods</h2>
+
+  <div class="card">
+    <span class="tag">Definition</span>
+    <h3>What Is E-commerce?</h3>
+    <p><strong>E-commerce</strong> refers to the use of the Internet and the web to transact business. It has continued to be the fastest-growing form of retail trade in the United States, Europe, and Asia.</p>
+  </div>
+
+  <h3>The New E-commerce: Social, Mobile, Local</h3>
+  <div class="card purple">
+    <h3>From Eyeballs to Conversations</h3>
+    <ul>
+      <li>Marketing is now based on firms engaging in multiple online conversations with customers, potential customers, and critics</li>
+      <li><strong>Social marketing</strong> means listening, discussing, interacting, empathizing, and engaging</li>
+      <li>The emphasis shifted from a focus on eyeballs to participating in <strong>customer-oriented conversations</strong></li>
+    </ul>
+  </div>
+  <div class="card teal">
+    <h3>From Desktop to Smartphone</h3>
+    <ul>
+      <li><strong>Mobile marketing</strong> now constitutes 70 percent of all online marketing</li>
+      <li>Customers use mobile devices to find local merchants; merchants alert nearby customers of special offers</li>
+    </ul>
+  </div>
+
+  <h3>Eight Unique Features of E-commerce Technology</h3>
+  <table>
+    <tr><th>Feature</th><th>Business Significance</th></tr>
+    <tr><td><strong>Ubiquity</strong></td><td>Marketplace extended beyond traditional boundaries; shopping anytime, anywhere</td></tr>
+    <tr><td><strong>Global Reach</strong></td><td>Commerce enabled across cultural and national boundaries seamlessly</td></tr>
+    <tr><td><strong>Universal Standards</strong></td><td>One set of Internet standards; disparate systems can communicate easily</td></tr>
+    <tr><td><strong>Richness</strong></td><td>Video, audio, and text integrated into a single marketing experience</td></tr>
+    <tr><td><strong>Interactivity</strong></td><td>Consumers engaged in dialogue; experience dynamically adjusts to the individual</td></tr>
+    <tr><td><strong>Information Density</strong></td><td>Information costs drop; accuracy and timeliness improve greatly</td></tr>
+    <tr><td><strong>Personalization/Customization</strong></td><td>Messages and products based on individual characteristics</td></tr>
+    <tr><td><strong>Social Technology</strong></td><td>Supports user content creation, social networking, and distribution</td></tr>
+  </table>
+
+  <h3>Key Concepts in E-commerce</h3>
+  <div class="card">
+    <h3>Information Asymmetry</h3>
+    <p>Exists when one party in a transaction has more information that is important for the transaction than the other party. The Internet <strong>reduces</strong> information asymmetry.</p>
+  </div>
+
+  <div class="card green">
+    <h3>Digital Market Characteristics</h3>
+    <ul>
+      <li><strong>Reduced search and transaction costs</strong></li>
+      <li><strong>Lower menu costs</strong> (merchants' costs of changing prices)</li>
+      <li><strong>Greater price discrimination</strong> and ability to change prices dynamically</li>
+      <li><strong>Dynamic pricing:</strong> Price varies depending on demand characteristics of the customer or supply situation of the seller</li>
+    </ul>
+  </div>
+
+  <div class="card orange">
+    <h3>Disintermediation</h3>
+    <p>The removal of organizations or business process layers responsible for intermediary steps in a value chain. However, e-commerce has also given rise to <strong>new intermediaries</strong> such as Amazon, eBay, PayPal, and Blue Nile.</p>
+  </div>
+
+  <h3>Digital Goods</h3>
+  <div class="card purple">
+    <p><strong>Digital goods</strong> are goods that can be delivered over a digital network (music, video, software, newspapers, books).</p>
+    <table style="margin-top:12px;">
+      <tr><th>Characteristic</th><th>Digital Goods</th><th>Traditional Goods</th></tr>
+      <tr><td>Marginal cost/unit</td><td>Zero</td><td>Greater than zero, high</td></tr>
+      <tr><td>Cost of production</td><td>High (most of the cost)</td><td>Variable</td></tr>
+      <tr><td>Copying cost</td><td>Approximately zero</td><td>Greater than zero, high</td></tr>
+      <tr><td>Delivery cost</td><td>Low</td><td>High</td></tr>
+      <tr><td>Inventory cost</td><td>Low</td><td>High</td></tr>
+      <tr><td>Pricing</td><td>Variable (bundling)</td><td>Fixed, based on unit costs</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- SECTION 6: Business & Revenue Models -->
+<div id="models" class="section">
+  <h2>6. E-commerce Business & Revenue Models</h2>
+
+  <h3>Types of E-commerce</h3>
+  <div class="pillars">
+    <div class="pillar"><h4>B2C</h4><p>Business-to-Consumer: retailing products to individual shoppers (Amazon, Walmart)</p></div>
+    <div class="pillar"><h4>B2B</h4><p>Business-to-Business: sales of goods and services among businesses (Elemica)</p></div>
+    <div class="pillar"><h4>C2C</h4><p>Consumer-to-Consumer: consumers selling directly to consumers (eBay, Tokopedia, Shopee)</p></div>
+  </div>
+
+  <h3>Internet Business Models</h3>
+  <table>
+    <tr><th>Category</th><th>Description</th><th>Examples</th></tr>
+    <tr><td><strong>E-tailer</strong></td><td>Sells physical products directly to consumers or businesses</td><td>Amazon, Blue Nile</td></tr>
+    <tr><td><strong>Transaction Broker</strong></td><td>Processes online sales transactions, generating a fee each time</td><td>ETrade.com, Expedia</td></tr>
+    <tr><td><strong>Market Creator</strong></td><td>Provides digital environment where buyers and sellers meet, search, and establish prices</td><td>eBay, Priceline, Elemica</td></tr>
+    <tr><td><strong>Content Provider</strong></td><td>Creates revenue by providing digital content (news, music, video)</td><td>WSJ.com, iTunes</td></tr>
+    <tr><td><strong>Community Provider</strong></td><td>Online meeting place for people with similar interests</td><td>Facebook, Twitter</td></tr>
+    <tr><td><strong>Portal</strong></td><td>Initial point of entry to the web with specialized content</td><td>Yahoo, MSN, AOL</td></tr>
+    <tr><td><strong>Service Provider</strong></td><td>Provides applications like photo sharing, video sharing, online storage</td><td>Google Docs, Dropbox</td></tr>
+  </table>
+
+  <h3>E-commerce Revenue Models</h3>
+  <div class="card">
+    <ul>
+      <li><strong>Advertising Revenue Model:</strong> Attracting a large audience who can be exposed to advertisements</li>
+      <li><strong>Sales Revenue Model:</strong> Selling goods, information, or services to customers (includes micropayment systems for small transactions of $0.25–$5.00)</li>
+      <li><strong>Subscription Revenue Model:</strong> Charging a subscription fee for access to content or services on an ongoing basis</li>
+      <li><strong>Free/Freemium Revenue Model:</strong> Basic services for free; charge a premium for advanced or special features</li>
+      <li><strong>Transaction Fee Revenue Model:</strong> Company receives a fee for enabling or executing a transaction</li>
+      <li><strong>Affiliate Revenue Model:</strong> Affiliate websites send visitors to other websites in return for a referral fee or percentage of resulting sales</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 7: B2B, Mobile & Social -->
+<div id="b2b" class="section">
+  <h2>7. B2B E-commerce, Mobile Commerce & Social Commerce</h2>
+
+  <h3>Electronic Data Interchange (EDI)</h3>
+  <div class="card">
+    <p><strong>EDI</strong> enables the computer-to-computer exchange between two organizations of standard transactions such as invoices, bills of lading, shipment schedules, or purchase orders.</p>
+    <p style="margin-top:8px;">Transactions are <strong>automatically transmitted</strong> from one information system to another through a network, eliminating the printing and handling of paper at one end and the inputting of data at the other.</p>
+  </div>
+
+  <h3>New Ways of B2B Buying and Selling</h3>
+  <div class="card green">
+    <h3>Private Industrial Networks (Private Exchange)</h3>
+    <p>Typically consist of a large firm using a <strong>secure website to link to its suppliers</strong> and other key business partners. The <strong>buyer owns the network</strong>, and it permits sharing of product design, marketing, production scheduling, inventory management, and communications.</p>
+  </div>
+
+  <div class="card purple">
+    <h3>Net Marketplaces (E-hubs)</h3>
+    <p>Provide a single, digital marketplace based on Internet technology for <strong>many buyers and sellers</strong>.</p>
+    <ul style="margin-top:8px;">
+      <li><strong>Direct goods:</strong> Goods used in a production process (e.g., sheet steel for auto body production)</li>
+      <li><strong>Indirect goods:</strong> All other goods not directly involved in production (e.g., office supplies, maintenance products)</li>
+      <li><strong>Exchanges:</strong> Independently owned third-party Net marketplaces</li>
+    </ul>
+  </div>
+
+  <h3>Mobile Commerce (M-commerce)</h3>
+  <div class="card orange">
+    <p>M-commerce is the <strong>fastest-growing form of e-commerce</strong>, expanding at a rate of 30 percent or more per year. Retail m-commerce accounts for about 48 percent of all e-commerce.</p>
+  </div>
+
+  <div class="card teal">
+    <h3>Location-Based Services</h3>
+    <ul>
+      <li><strong>Geosocial services:</strong> Tell you where your friends are meeting</li>
+      <li><strong>Geoadvertising services:</strong> Tell you where to find the nearest restaurant</li>
+      <li><strong>Geoinformation services:</strong> Tell you the price of a house you're looking at or about exhibits at a museum you're passing</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Other Mobile Commerce Services</h3>
+    <ul>
+      <li>Banks and credit card companies let customers manage accounts from mobile devices</li>
+      <li>Mobile advertising — ads embedded in games, videos, and other mobile applications</li>
+    </ul>
+  </div>
+
+  <h3>Social E-commerce Features</h3>
+  <table>
+    <tr><th>Feature</th><th>Description</th></tr>
+    <tr><td>Newsfeed</td><td>Stream of notifications from friends and advertisers on home pages</td></tr>
+    <tr><td>Timelines</td><td>Stream of photos and events creating personal history, shareable with friends</td></tr>
+    <tr><td>Social sign-on</td><td>Sign into sites through social network pages to share profile information</td></tr>
+    <tr><td>Collaborative shopping</td><td>Consumers share shopping experiences by viewing products, chatting, texting</td></tr>
+    <tr><td>Network notification</td><td>Consumers share approval/disapproval of products (likes, tweets)</td></tr>
+    <tr><td>Social search</td><td>Ask friends for advice on purchases; social recommender systems</td></tr>
+  </table>
+
+  <h3>Building an E-commerce Presence</h3>
+  <div class="card">
+    <p>The two most important management challenges:</p>
+    <ol style="margin-top:8px;">
+      <li>Developing a clear understanding of your <strong>business objectives</strong></li>
+      <li>Knowing how to choose the <strong>right technology</strong> to achieve those objectives</li>
+    </ol>
+  </div>
+
+  <h3>E-commerce Presence Timeline (6 Phases)</h3>
+  <div class="card green">
+    <div class="flow-step"><div class="flow-num">1</div><div class="flow-text"><strong>Planning:</strong> Envision web presence; determine personnel → Milestone: Web mission statement</div></div>
+    <div class="flow-step"><div class="flow-num">2</div><div class="flow-text"><strong>Website Development:</strong> Acquire content; develop site design; arrange hosting → Milestone: Website plan</div></div>
+    <div class="flow-step"><div class="flow-num">3</div><div class="flow-text"><strong>Web Implementation:</strong> Develop keywords and metatags; focus on SEO; identify sponsors → Milestone: A functional website</div></div>
+    <div class="flow-step"><div class="flow-num">4</div><div class="flow-text"><strong>Social Media Plan:</strong> Identify appropriate social platforms and content → Milestone: A social media plan</div></div>
+    <div class="flow-step"><div class="flow-num">5</div><div class="flow-text"><strong>Social Media Implementation:</strong> Develop Facebook, Twitter, Pinterest presence → Milestone: Functioning social media presence</div></div>
+    <div class="flow-step"><div class="flow-num">6</div><div class="flow-text"><strong>Mobile Plan:</strong> Develop mobile plan; consider porting website to smartphones → Milestone: A mobile media plan</div></div>
+  </div>
+</div>
+
+<!-- SECTION 8: Quiz -->
+<div id="quiz" class="section">
+  <h2>🎯 Interactive Quiz — 20 Questions</h2>
+  <p style="margin-bottom:20px;">Test your understanding of Enterprise Applications and E-commerce. Select the best answer for each question.</p>
+  <div id="quiz-container"></div>
+  <button class="btn" id="submit-quiz" onclick="submitQuiz()">Submit Quiz</button>
+  <button class="btn" id="reset-quiz" onclick="resetQuiz()" style="display:none; margin-left:10px; background:#6a1b9a;">Reset Quiz</button>
+  <div id="quiz-score"><h3></h3><p></p></div>
+</div>
+
+<!-- SECTION 9: Essay -->
+<div id="essay" class="section">
+  <h2>🔥 Soal Essay</h2>
+  <p style="margin-bottom:20px;">Jawab pertanyaan-pertanyaan berikut dengan lengkap dan terstruktur.</p>
+
+  <div class="essay-box">
+    <h3>Soal 1: Enterprise Systems & Operational Excellence (25 poin)</h3>
+    <p>Jelaskan bagaimana enterprise systems (ERP) membantu perusahaan mencapai operational excellence. Sertakan penjelasan tentang bagaimana sistem ini mengintegrasikan proses bisnis dari berbagai area fungsional, serta berikan contoh business value yang dihasilkan.</p>
+    <div class="essay-tips">
+      <p><strong>Tips menjawab:</strong></p>
+      <ul>
+        <li>Jelaskan arsitektur ERP (integrated modules + centralized database)</li>
+        <li>Sebutkan 4 area fungsional yang didukung beserta contoh prosesnya</li>
+        <li>Bahas 3 business value utama (standard practices, rapid response, decision making)</li>
+        <li>Berikan contoh vendor ERP (SAP, Oracle, Microsoft Dynamics)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="essay-box">
+    <h3>Soal 2: Supply Chain Management (25 poin)</h3>
+    <p>Jelaskan konsep supply chain management dan bandingkan antara push-based model dan pull-based model. Apa yang dimaksud dengan bullwhip effect dan bagaimana information systems dapat membantu mengatasi masalah tersebut?</p>
+    <div class="essay-tips">
+      <p><strong>Tips menjawab:</strong></p>
+      <ul>
+        <li>Definisikan supply chain (upstream, internal, downstream)</li>
+        <li>Jelaskan perbedaan push vs pull model dengan contoh</li>
+        <li>Jelaskan bullwhip effect dan dampaknya</li>
+        <li>Bahas peran supply chain planning systems dan execution systems</li>
+        <li>Jelaskan perbedaan sequential vs concurrent supply chains</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="essay-box">
+    <h3>Soal 3: CRM dan Customer Intimacy (25 poin)</h3>
+    <p>Jelaskan bagaimana Customer Relationship Management (CRM) systems membantu perusahaan mencapai customer intimacy. Bandingkan antara Operational CRM dan Analytical CRM, serta jelaskan konsep Customer Lifetime Value (CLTV).</p>
+    <div class="essay-tips">
+      <p><strong>Tips menjawab:</strong></p>
+      <ul>
+        <li>Definisikan CRM dan konsep touch point</li>
+        <li>Jelaskan modul-modul CRM (SFA, Customer Service, Marketing)</li>
+        <li>Bandingkan Operational vs Analytical CRM dengan contoh</li>
+        <li>Jelaskan CLTV dan bagaimana digunakan untuk keputusan bisnis</li>
+        <li>Sebutkan business value dari CRM (customer satisfaction, reduced churn, dll)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="essay-box">
+    <h3>Soal 4: E-commerce Models & Digital Markets (25 poin)</h3>
+    <p>Jelaskan fitur-fitur unik teknologi e-commerce yang membedakannya dari perdagangan tradisional. Identifikasi dan jelaskan minimal 4 revenue model dalam e-commerce beserta contohnya. Bagaimana konsep disintermediation mengubah value chain tradisional?</p>
+    <div class="essay-tips">
+      <p><strong>Tips menjawab:</strong></p>
+      <ul>
+        <li>Jelaskan 8 fitur unik e-commerce (ubiquity, global reach, dll)</li>
+        <li>Bandingkan digital markets vs traditional markets</li>
+        <li>Jelaskan revenue models (advertising, sales, subscription, freemium, transaction fee, affiliate)</li>
+        <li>Bahas disintermediation dan munculnya new intermediaries</li>
+        <li>Jelaskan karakteristik digital goods vs traditional goods</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+const quizData = [
+  {
+    q: "1. What is the core architectural feature that distinguishes enterprise systems from standalone applications?",
+    options: [
+      "A. They use cloud-based servers",
+      "B. They feature integrated software modules sharing a central database",
+      "C. They are built using open-source code",
+      "D. They operate on mobile platforms"
+    ],
+    correct: 1,
+    explanation: "Enterprise systems feature a set of integrated software modules and a central database by which business processes and functional areas throughout the enterprise can share data."
+  },
+  {
+    q: "2. Enterprise software is built around thousands of predefined business processes that reflect what?",
+    options: [
+      "A. Government regulations",
+      "B. Industry best practices",
+      "C. Customer preferences",
+      "D. Vendor proprietary standards"
+    ],
+    correct: 1,
+    explanation: "Enterprise software is built around thousands of predefined business processes that reflect best practices."
+  },
+  {
+    q: "3. What is the bullwhip effect in supply chain management?",
+    options: [
+      "A. A rapid increase in production speed",
+      "B. Demand information distortion as it passes across the supply chain",
+      "C. A method of accelerating delivery times",
+      "D. The effect of price changes on suppliers"
+    ],
+    correct: 1,
+    explanation: "The bullwhip effect is when information about the demand for a product gets distorted as it passes from one entity to the next across the supply chain."
+  },
+  {
+    q: "4. Which portion of the supply chain includes the company's suppliers and their suppliers?",
+    options: [
+      "A. Downstream portion",
+      "B. Internal supply chain",
+      "C. Upstream portion",
+      "D. Lateral supply chain"
+    ],
+    correct: 2,
+    explanation: "The upstream portion of the supply chain includes the company's suppliers, the suppliers' suppliers, and the processes for managing relationships with them."
+  },
+  {
+    q: "5. In a pull-based supply chain model, what triggers production events?",
+    options: [
+      "A. Demand forecasts from analysts",
+      "B. Actual customer orders or purchases",
+      "C. Seasonal inventory schedules",
+      "D. Supplier capacity notifications"
+    ],
+    correct: 1,
+    explanation: "In a pull-based model (demand-driven or build-to-order), actual customer orders or purchases trigger events in the supply chain."
+  },
+  {
+    q: "6. What does Customer Lifetime Value (CLTV) measure?",
+    options: [
+      "A. Total revenue from all customers in a year",
+      "B. Revenue from a customer minus acquisition/servicing costs over the relationship's expected life",
+      "C. The number of years a customer stays loyal",
+      "D. Average purchase amount per transaction"
+    ],
+    correct: 1,
+    explanation: "CLTV is based on the relationship between the revenue produced by a specific customer, the expenses incurred in acquiring and servicing that customer, and the expected life of the relationship."
+  },
+  {
+    q: "7. Which CRM module helps sales staff focus efforts on the most profitable customers?",
+    options: [
+      "A. Marketing automation",
+      "B. Customer service module",
+      "C. Sales force automation (SFA)",
+      "D. Partner relationship management"
+    ],
+    correct: 2,
+    explanation: "Sales force automation (SFA) modules in CRM systems help sales staff increase productivity by focusing sales efforts on the most profitable customers."
+  },
+  {
+    q: "8. What distinguishes Analytical CRM from Operational CRM?",
+    options: [
+      "A. It handles day-to-day customer interactions",
+      "B. It analyzes customer data to improve business performance",
+      "C. It manages call center operations",
+      "D. It automates marketing campaigns"
+    ],
+    correct: 1,
+    explanation: "Analytical CRM includes applications that analyze customer data generated by operational CRM applications to provide information for improving business performance."
+  },
+  {
+    q: "9. What is a 'touch point' in CRM terminology?",
+    options: [
+      "A. A physical store location",
+      "B. A method of interaction with the customer",
+      "C. A sales conversion metric",
+      "D. A type of marketing campaign"
+    ],
+    correct: 1,
+    explanation: "A touch point (contact point) is a method of interaction with the customer, such as telephone, email, customer service desk, website, or retail store."
+  },
+  {
+    q: "10. Which challenge is NOT associated with enterprise application implementation?",
+    options: [
+      "A. High switching costs",
+      "B. Fundamental changes in business operations",
+      "C. Reduced data standardization needs",
+      "D. Very expensive to purchase and implement"
+    ],
+    correct: 2,
+    explanation: "Enterprise applications actually require organization-wide definitions of data (more standardization, not less). The other options are all genuine challenges."
+  },
+  {
+    q: "11. What does 'disintermediation' mean in e-commerce?",
+    options: [
+      "A. Adding new intermediaries to the value chain",
+      "B. Removing intermediary layers from the value chain",
+      "C. Creating digital versions of physical products",
+      "D. Merging multiple supply chains together"
+    ],
+    correct: 1,
+    explanation: "Disintermediation is the removal of organizations or business process layers responsible for intermediary steps in a value chain."
+  },
+  {
+    q: "12. Which e-commerce revenue model offers basic services for free and charges for advanced features?",
+    options: [
+      "A. Subscription model",
+      "B. Affiliate model",
+      "C. Freemium model",
+      "D. Transaction fee model"
+    ],
+    correct: 2,
+    explanation: "The Free/Freemium Revenue Model offers basic services or content for free and charges a premium for advanced or special features."
+  },
+  {
+    q: "13. What type of e-commerce does Tokopedia primarily represent?",
+    options: [
+      "A. B2B electronic commerce",
+      "B. B2C electronic commerce",
+      "C. C2C electronic commerce",
+      "D. B2G electronic commerce"
+    ],
+    correct: 2,
+    explanation: "Tokopedia is an example of Consumer-to-consumer (C2C) electronic commerce where consumers sell directly to consumers."
+  },
+  {
+    q: "14. What is 'dynamic pricing' in digital markets?",
+    options: [
+      "A. Prices that never change once set",
+      "B. Prices varying based on demand or supply conditions",
+      "C. Prices set by government regulation",
+      "D. Prices determined by production costs only"
+    ],
+    correct: 1,
+    explanation: "In dynamic pricing, the price of a product varies depending on the demand characteristics of the customer or the supply situation of the seller."
+  },
+  {
+    q: "15. What is the primary function of supply chain execution systems?",
+    options: [
+      "A. Generating demand forecasts for products",
+      "B. Managing product flow through distribution centers and warehouses",
+      "C. Developing optimal sourcing plans",
+      "D. Modeling the existing supply chain"
+    ],
+    correct: 1,
+    explanation: "Supply chain execution systems manage the flow of products through distribution centers and warehouses to ensure products are delivered to the right locations efficiently."
+  },
+  {
+    q: "16. What does EDI enable between organizations?",
+    options: [
+      "A. Video conferencing for negotiations",
+      "B. Computer-to-computer exchange of standard transactions",
+      "C. Shared employee databases",
+      "D. Joint product development platforms"
+    ],
+    correct: 1,
+    explanation: "EDI enables the computer-to-computer exchange between two organizations of standard transactions such as invoices, bills of lading, shipment schedules, or purchase orders."
+  },
+  {
+    q: "17. In a private industrial network, who typically owns the network?",
+    options: [
+      "A. A third-party technology provider",
+      "B. The government regulatory body",
+      "C. The buying firm",
+      "D. A consortium of suppliers"
+    ],
+    correct: 2,
+    explanation: "In private industrial networks (private exchange), the buyer owns the network, and it permits the firm and designated suppliers, distributors, and other business partners to share information."
+  },
+  {
+    q: "18. Which unique feature of e-commerce technology means that Internet standards allow disparate systems to communicate easily?",
+    options: [
+      "A. Ubiquity",
+      "B. Global Reach",
+      "C. Universal Standards",
+      "D. Information Density"
+    ],
+    correct: 2,
+    explanation: "Universal Standards means there is one set of technology standards (Internet standards), so disparate computer systems can easily communicate with each other."
+  },
+  {
+    q: "19. What is the marginal cost of producing an additional unit of a digital good?",
+    options: [
+      "A. Approximately zero",
+      "B. Equal to the original production cost",
+      "C. Half of the retail price",
+      "D. Variable depending on demand"
+    ],
+    correct: 0,
+    explanation: "The marginal cost of producing another unit of a digital good is about zero (it costs nothing to make a copy of a music file)."
+  },
+  {
+    q: "20. Which next-generation enterprise application trend involves analyzing customer sentiments about products on social platforms?",
+    options: [
+      "A. Cloud ERP deployment",
+      "B. Social CRM",
+      "C. Mobile enterprise suites",
+      "D. IoT-based analytics"
+    ],
+    correct: 1,
+    explanation: "Using social CRM tools, businesses can better engage with their customers by analyzing their sentiments about their products and services on social media."
+  }
+];
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  quizData.forEach((item, i) => {
+    let optionsHtml = item.options.map((opt, j) =>
+      `<label class="quiz-option" data-q="${i}" data-opt="${j}" onclick="selectOption(this, ${i}, ${j})">${opt}</label>`
+    ).join('');
+    container.innerHTML += `
+      <div class="quiz-question" id="qq-${i}">
+        <p>${item.q}</p>
+        ${optionsHtml}
+        <div class="quiz-feedback" id="fb-${i}"></div>
+      </div>`;
+  });
+}
+
+let userAnswers = new Array(quizData.length).fill(-1);
+
+function selectOption(el, qIndex, optIndex) {
+  if (document.getElementById('submit-quiz').disabled) return;
+  const options = document.querySelectorAll(`[data-q="${qIndex}"]`);
+  options.forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  userAnswers[qIndex] = optIndex;
+}
+
+function submitQuiz() {
+  let score = 0;
+  quizData.forEach((item, i) => {
+    const options = document.querySelectorAll(`[data-q="${i}"]`);
+    const fb = document.getElementById(`fb-${i}`);
+    options.forEach(o => {
+      o.style.pointerEvents = 'none';
+      const optIdx = parseInt(o.dataset.opt);
+      if (optIdx === item.correct) o.classList.add('correct');
+      if (optIdx === userAnswers[i] && userAnswers[i] !== item.correct) o.classList.add('wrong');
+    });
+    if (userAnswers[i] === item.correct) {
+      score++;
+      fb.className = 'quiz-feedback show correct';
+      fb.textContent = '\u2713 Correct! ' + item.explanation;
+    } else {
+      fb.className = 'quiz-feedback show wrong';
+      fb.textContent = '\u2717 Incorrect. ' + item.explanation;
+    }
+  });
+  const scoreDiv = document.getElementById('quiz-score');
+  scoreDiv.style.display = 'block';
+  scoreDiv.querySelector('h3').textContent = `Score: ${score} / ${quizData.length}`;
+  const pct = Math.round((score / quizData.length) * 100);
+  let msg = pct >= 80 ? '\uD83C\uDF89 Excellent!' : pct >= 60 ? '\uD83D\uDC4D Good job, review the missed topics.' : '\uD83D\uDCDA Keep studying! Review the material above.';
+  scoreDiv.querySelector('p').textContent = `${pct}% \u2014 ${msg}`;
+  document.getElementById('submit-quiz').disabled = true;
+  document.getElementById('reset-quiz').style.display = 'inline-block';
+}
+
+function resetQuiz() {
+  userAnswers = new Array(quizData.length).fill(-1);
+  document.getElementById('submit-quiz').disabled = false;
+  document.getElementById('reset-quiz').style.display = 'none';
+  document.getElementById('quiz-score').style.display = 'none';
+  buildQuiz();
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
